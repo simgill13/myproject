@@ -1,10 +1,15 @@
+var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 (async function () {
-  if (typeof loadSlim === 'function' && typeof tsParticles !== 'undefined') {
+  // Skip the animated background for reduced-motion users and small screens
+  if (prefersReducedMotion || window.innerWidth <= 768) return;
+  if (typeof tsParticles === 'undefined') return;
+  if (typeof loadSlim === 'function') {
     await loadSlim(tsParticles);
   }
-  
+
   // Reduce particle count on mobile for better performance and readability
-  var isMobile = window.innerWidth <= 768;
+  var isMobile = window.innerWidth <= 1024;
   var particleCount = isMobile ? 40 : 80;
   var linkDistance = isMobile ? 120 : 140;
   
@@ -60,10 +65,10 @@ function clicks(){
 
   $('#homeid').click(function() {
     $(".fa-home").css({"color": "#00FFD7"})
-    $(".fa-user-secret").css({"color": "#4D4D4E"})
-    $(".fa-code").css({"color": "#4D4D4E"})
-    $(".fa-picture-o").css({"color": "#4D4D4E"})
-    $(".fa-envelope-o").css({"color": "#4D4D4E"})
+    $(".fa-user-secret").css({"color": "#8d8d8d"})
+    $(".fa-code").css({"color": "#8d8d8d"})
+    $(".fa-picture-o").css({"color": "#8d8d8d"})
+    $(".fa-envelope-o").css({"color": "#8d8d8d"})
 
     $('#homesection').removeClass('hidden')
     $('#aboutsection').addClass('hidden')
@@ -73,11 +78,11 @@ function clicks(){
 
   }) 
   $('#aboutid').click(function() {
-    $(".fa-home").css({"color": "#4D4D4E"})
+    $(".fa-home").css({"color": "#8d8d8d"})
     $(".fa-user-secret").css({"color": "#00FFD7"})
-    $(".fa-code").css({"color": "#4D4D4E"})
-    $(".fa-picture-o").css({"color": "#4D4D4E"})
-    $(".fa-envelope-o").css({"color": "#4D4D4E"})
+    $(".fa-code").css({"color": "#8d8d8d"})
+    $(".fa-picture-o").css({"color": "#8d8d8d"})
+    $(".fa-envelope-o").css({"color": "#8d8d8d"})
 
     $('#aboutsection').removeClass('hidden')
     $('#homesection').addClass('hidden')
@@ -86,11 +91,11 @@ function clicks(){
     $('#contactsection').addClass('hidden')
   })
   $('#skillsid').click(function() {
-    $(".fa-home").css({"color": "#4D4D4E"})
-    $(".fa-user-secret").css({"color": "#4D4D4E"})
+    $(".fa-home").css({"color": "#8d8d8d"})
+    $(".fa-user-secret").css({"color": "#8d8d8d"})
     $(".fa-code").css({"color": "#00FFD7"})
-    $(".fa-picture-o").css({"color": "#4D4D4E"})
-    $(".fa-envelope-o").css({"color": "#4D4D4E"})
+    $(".fa-picture-o").css({"color": "#8d8d8d"})
+    $(".fa-envelope-o").css({"color": "#8d8d8d"})
 
     $('#skillssection').removeClass('hidden')
     $('#homesection').addClass('hidden')
@@ -100,11 +105,11 @@ function clicks(){
   })
   $('#workiconid').click(function() {
      
-    $(".fa-home").css({"color": "#4D4D4E"})
-    $(".fa-user-secret").css({"color": "#4D4D4E"})
-    $(".fa-code").css({"color": "#4D4D4E"})
+    $(".fa-home").css({"color": "#8d8d8d"})
+    $(".fa-user-secret").css({"color": "#8d8d8d"})
+    $(".fa-code").css({"color": "#8d8d8d"})
     $(".fa-picture-o").css({"color": "#00FFD7"})
-    $(".fa-envelope-o").css({"color": "#4D4D4E"})
+    $(".fa-envelope-o").css({"color": "#8d8d8d"})
 
     $('#worksection').removeClass('hidden')
     $('#homesection').addClass('hidden')
@@ -113,10 +118,10 @@ function clicks(){
     $('#contactsection').addClass('hidden')
   })
   $('#contactid').click(function() {
-    $(".fa-home").css({"color": "#4D4D4E"})
-    $(".fa-user-secret").css({"color": "#4D4D4E"})
-    $(".fa-code").css({"color": "#4D4D4E"})
-    $(".fa-picture-o").css({"color": "#4D4D4E"})
+    $(".fa-home").css({"color": "#8d8d8d"})
+    $(".fa-user-secret").css({"color": "#8d8d8d"})
+    $(".fa-code").css({"color": "#8d8d8d"})
+    $(".fa-picture-o").css({"color": "#8d8d8d"})
     $(".fa-envelope-o").css({"color": "#00FFD7"})
 
     $('#contactsection').removeClass('hidden')
@@ -127,10 +132,10 @@ function clicks(){
   })
 
  $('#btnanimation').click(function() {
-    $(".fa-home").css({"color": "#4D4D4E"})
-    $(".fa-user-secret").css({"color": "#4D4D4E"})
-    $(".fa-code").css({"color": "#4D4D4E"})
-    $(".fa-picture-o").css({"color": "#4D4D4E"})
+    $(".fa-home").css({"color": "#8d8d8d"})
+    $(".fa-user-secret").css({"color": "#8d8d8d"})
+    $(".fa-code").css({"color": "#8d8d8d"})
+    $(".fa-picture-o").css({"color": "#8d8d8d"})
     $(".fa-envelope-o").css({"color": "#00FFD7"})
 
     $('#contactsection').removeClass('hidden')
@@ -146,12 +151,12 @@ function clicks(){
 
 function zindex(){
   $(".slide-in").css({"z-index": "0"})
-  $('#homeid,#aboutid,#skillsid,#workiconid,#contactid,#btnanimation').css({"pointer-events": "visible"})      
+  $('#homeid,#aboutid,#skillsid,#workiconid,#contactid,#btnanimation').css({"pointer-events": "auto"})      
   
 }
 function slideBack(){ 
  $('.slide-in').toggleClass('show');
- setTimeout('zindex()', 1000);
+ setTimeout(zindex, 1000);
 }
 
 
@@ -163,7 +168,7 @@ function slide(){
       $(".slide-in").css({"z-index": "9"})
       $('.slide-in').toggleClass('show');
       $('#homeid,#aboutid,#skillsid,#workiconid,#contactid,#btnanimation').css({"pointer-events": "none"})      
-      setTimeout('slideBack()', 3000);
+      setTimeout(slideBack, 3000);
     }
   })    
 }
@@ -185,6 +190,10 @@ function active(){
       for (var i = 0; i< array.length; i++) {
         $('#'+array[i]).removeClass('active');
       }
+      // Keep aria-current in sync for assistive tech (Contact CTA maps to the contact nav button)
+      $('#homeid,#aboutid,#skillsid,#workiconid,#contactid').removeAttr('aria-current');
+      var currentNavId = selectedicon === 'btnanimation' ? 'contactid' : selectedicon;
+      $('#' + currentNavId).attr('aria-current', 'page');
     }
   })    
 }
@@ -291,11 +300,6 @@ $('#contactForm').on('submit', function(e) {
 
 
 
-  $( "#phonecall" ).click(function() {
-    alert("browser calling will be comming soon :)")
-  });
-
-
 /* ==========================================================
    Engagement layer: typing intro, counters, scroll reveal,
    magnetic nav. Vanilla JS with light jQuery interop.
@@ -374,6 +378,7 @@ $('#contactForm').on('submit', function(e) {
   function runTypingIntro() {
     if (typingPlayed) return;
     typingPlayed = true;
+    if (prefersReducedMotion) { showFinalText(); return; }
     var lines = Array.prototype.slice.call(document.querySelectorAll('#homesection .typing-line'));
     if (!lines.length) return;
     lines.forEach(function (l) { l.innerHTML = ''; });
@@ -429,7 +434,7 @@ $('#contactForm').on('submit', function(e) {
   }
 
   function startFloatingKeywords() {
-    if (keywordTimer) return;
+    if (keywordTimer || prefersReducedMotion) return;
     keywordTimer = setInterval(spawnKeyword, 2200);
   }
 
@@ -482,7 +487,8 @@ $('#contactForm').on('submit', function(e) {
   /* Magnetic nav icons ---------------------------------------------- */
 
   function setupMagneticNav() {
-    var holders = document.querySelectorAll('.middle > div');
+    if (prefersReducedMotion) return;
+    var holders = document.querySelectorAll('.middle > button');
     holders.forEach(function (holder) {
       var icon = holder.querySelector('i');
       if (!icon) return;
@@ -532,7 +538,7 @@ $('#contactForm').on('submit', function(e) {
   }
 
   function generateSessionId() {
-    return 'sess_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    return 'sess_' + Date.now() + '_' + Math.random().toString(36).slice(2, 11);
   }
 
   function isBot() {
@@ -582,7 +588,7 @@ $('#contactForm').on('submit', function(e) {
     var isReturning = !!visitorId;
     
     if (!visitorId) {
-      visitorId = 'vis_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+      visitorId = 'vis_' + Date.now() + '_' + Math.random().toString(36).slice(2, 11);
       localStorage.setItem(VISITOR_ID_KEY, visitorId);
     }
     
@@ -612,7 +618,6 @@ $('#contactForm').on('submit', function(e) {
     
     // Filter out bots - don't track or email for bot traffic
     if (isBot()) {
-      console.log('[Analytics] Bot detected, skipping session tracking');
       return;
     }
 
@@ -1219,9 +1224,7 @@ $('#contactForm').on('submit', function(e) {
         trackFormSubmission('Resume Download', name, company, email);
       }
       
-      // TODO: Replace 'PLACEHOLDER-RESUME.pdf' with actual resume filename
-      // when resume PDF is added to the repository
-      var resumePath = 'PLACEHOLDER-RESUME.pdf'; // <-- UPDATE THIS PATH
+      var resumePath = 'Sim-Gill-Resume.pdf';
       
       // Check if actual resume exists, otherwise show message
       fetch(resumePath, { method: 'HEAD' })
