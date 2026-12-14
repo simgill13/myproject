@@ -12,7 +12,7 @@ Contact: simgill89@gmail.com
 
 ### Current Focus
 - Principal Software & AI Engineer
-- Expert in React, React Native (iOS/Android), TypeScript, Node.js, Python
+- Expert in React, React Native (iOS/Android), TypeScript, Node.js, Python, C++, Rust
 - Specialized in AI/LLM-powered applications and mobile development
 - Leadership in technical strategy, architecture, and team mentoring
 
@@ -45,7 +45,7 @@ Contact: simgill89@gmail.com
 
 ## Technical Skills
 
-**Languages:** TypeScript, JavaScript (ES6+), Java, Python, Kotlin, Swift, Go, SQL
+**Languages:** TypeScript, JavaScript (ES6+), Java, Python, Kotlin, Swift, Go, C++, Rust, SQL
 
 **Front-end:** React, React Native (iOS & Android), Next.js, Redux Toolkit, React Query, Tailwind, PWAs
 
@@ -112,5 +112,5 @@ Principal Software Engineer, React expert, React Native specialist, TypeScript d
 
 ---
 
-Last updated: November 2026
+Last updated: December 2026
 For inquiries: simgill89@gmail.com
