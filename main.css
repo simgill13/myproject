@@ -35,7 +35,6 @@ html,body{
 
 *{
   box-sizing: border-box;
-  outline: none; 
 }
 html{
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
@@ -59,49 +58,10 @@ html{
 }*/
 
 
-/* ---- stats.js ---- */
-
-.count-particles{
-  background: black;
-  position: absolute;
-  top: 48px;
-  left: 0;
-  width: 1px;
-  color: #13E8E9;
-  font-size: .1em;
-  text-align: left;
-  text-indent: 4px;
-  line-height: 14px;
-  padding-bottom: 2px;
-  font-family: Helvetica, Arial, sans-serif;
-  font-weight: bold;
-  z-index: 100;
+/* Section visibility (previously provided by Bootstrap's .hidden utility) */
+.hidden{
+  display: none !important;
 }
-.particles-js-canvas-el{
-    z-index: 1;
-    position: fixed;
-    pointer-events: none;
-}
-.js-count-particles{
-  font-size: 1.1em;
-}
-
-#stats,
-.count-particles{
-  -webkit-user-select: none;
-  margin-top: 5px;
-  margin-left: 5px;
-}
-
-#stats{
-  border-radius: 3px 3px 0 0;
-  overflow: hidden;
-}
-
-.count-particles{
-  border-radius: 0 0 1px 1px;
-}
-
 
 /* ---- particles.js container ---- */
 
@@ -109,7 +69,6 @@ html{
   width: 100%;
   height: 100%;
   background-color:#252627;
-  background-image: url('');
   background-size: cover;
   background-position: 50% 50%;
   background-repeat: no-repeat;
@@ -277,15 +236,46 @@ html{
   cursor:pointer;
   height: 20px;
 }
-/* Contact icon hover is in the hover media query above - this duplicate removed */
-/*   
+
+/* Nav items are real <button>s now: reset UA styles, keep the old vertical stack.
+   Padding (not a 20px box with an overflowing icon) sets the ~50px rhythm, so the
+   clickable area, the glyph, and the focus outline all share the same box. */
+button.homeIconDiv, button.aboutIconDiv, button.skillsIconDiv, button.workIconDiv, button.contactIconDiv{
+  display: block;
+  width: 100%;
+  height: auto;
+  background: none;
+  border: none;
+  padding: 15px 0;
+  font: inherit;
+  color: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+button.homeIconDiv i, button.aboutIconDiv i, button.skillsIconDiv i, button.workIconDiv i, button.contactIconDiv i{
+  margin-top: 0;
 }
 
+/* Section headings render as h2 but keep the old <p> spacing */
+h2.aboutsectiontext, h2.contacttext{
+  margin-block-end: 0;
+  font-weight: 600;
+}
+
+/* Visually hidden, available to assistive tech */
+.sr-only{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
 .activeColor{
   color:#00FFD7;
-}
-.deactiveColor{
-  color: #4D4D4E;
 }
 
 /* Prevent layout shift and text-swap on mobile touch */
@@ -361,27 +351,23 @@ html{
 }
 
 /*.grey{
-  color: #4D4D4E;
+  color: #8d8d8d;
 }*/
 /*.homeIcon{
   color:#00FFD7;
 }
 .aboutIcon{
-  color: #4D4D4E;
+  color: #8d8d8d;
 }
 .skillsIcon{
-  color: #4D4D4E;
+  color: #8d8d8d;
 }
 .workIcon{
-  color: #4D4D4E;
+  color: #8d8d8d;
 }
 .contactIcon{
-  color: #4D4D4E;
+  color: #8d8d8d;
 }*/
-
-.loadingtext{
-  padding-left: 45%;
-}
 
 /*=== hover stuff end*/
 
@@ -396,7 +382,7 @@ html{
   display: block !important;
   font-size: 20px !important;
   margin-top: 30px;
-  color: #4D4D4E; 
+  color: #8d8d8d; 
   
 }
 
@@ -405,7 +391,7 @@ html{
   display: block !important;
   font-size: 20px !important;
   margin-top: 30px;
-  color: #4D4D4E;
+  color: #8d8d8d;
   
 }
 
@@ -414,7 +400,7 @@ html{
   display: block !important;
   font-size: 20px !important;
   margin-top: 30px;
-  color: #4D4D4E;
+  color: #8d8d8d;
   
 }
 
@@ -423,7 +409,7 @@ html{
   display: block !important;
   font-size: 20px !important;
   margin-top: 30px;
-  color: #4D4D4E;
+  color: #8d8d8d;
   
 }
 /* === middle navigation icons ==============*/
@@ -441,27 +427,15 @@ html{
 .fa-github{
   padding-top: 5vh;
   display: block !important;
-  color: #4D4D4E;
+  color: #8d8d8d;
 }
 
 .fa-linkedin{
   padding-top: 10px;
   display: block !important;
-  color: #4D4D4E;
+  color: #8d8d8d;
 }
 
-.fa-comment-o{
-   padding-top: 10px;
-  display: block !important;
-  color: #4D4D4E;
-}
-
-
-.fa-phone{
-  padding-top: 10px;
-  display: block !important;
-  color: #4D4D4E;
-}
 /* ====== the right side social icons end  ====== */
 .htmlTextOverlay{
   overflow: hidden;
@@ -502,17 +476,10 @@ html{
 
 
 
-/*html { background-image: url("https://2.bp.blogspot.com/-iCCUn-fktvk/UYVomjPC84I/AAAAAAAAAAc/czlS_SMG-rs/s1600/noise.png"), linear-gradient(to right, #444444, #164C88);
-  font-family: monospace;
-  color: #fff;
-  font-size: 1.3rem;
-  line-height: 1.5;
-}*/
 a {color:#FF7361;}
 #cont-cubo {
 margin:100px auto;
 perspective:600px;
-animation:cont-cubo 10s infinite linear; linear;
 }
 .cubo {
 position: relative;
@@ -576,14 +543,6 @@ border: .5px solid rgba(242,242,242,0.03);
   100% {transform: rotate(360deg);}
  }
 
-.caratext{
-  text-align: center;
-  padding-top: 45%;
-
-}
-
-
-
 .timelinediv{
   height: 100%;
   width: 100%;
@@ -598,279 +557,6 @@ border: .5px solid rgba(242,242,242,0.03);
   width: 400px;
   height: 130px;
 }
-
-
-
-
-/*
-
-
-#carousel {
-  position: relative;
-  height: 400px;
-  top: 50%;
-  margin-top: 13%;
-  transform: translateY(-50%);
-  overflow: hidden;
-}
-#carousel div {
-  position: absolute;
-  transition: transform 1s, left 1s, opacity 1s, z-index 0s;
-  opacity: 1;
-}
-#carousel div img {
-  width: 400px;
-  transition: width 1s;
-}
-#carousel div.hideLeft {
-  left: 0%;
-  opacity: 0;
-  transform: translateY(50%) translateX(-50%);
-}
-#carousel div.hideLeft img {
-  width: 200px;
-}
-#carousel div.hideRight {
-  left: 100%;
-  opacity: 0;
-  transform: translateY(50%) translateX(-50%);
-}
-#carousel div.hideRight img {
-  width: 200px;
-}
-#carousel div.prev {
-  z-index: 5;
-  left: 30%;
-  transform: translateY(50px) translateX(-50%);
-}
-#carousel div.prev img {
-  width: 300px;
-}
-#carousel div.prevLeftSecond {
-  z-index: 4;
-  left: 15%;
-  transform: translateY(50%) translateX(-50%);
-  opacity: 0.7;
-}
-#carousel div.prevLeftSecond img {
-  width: 200px;
-}
-#carousel div.selected {
-  z-index: 10;
-  left: 50%;
-  transform: translateY(0px) translateX(-50%);
-}
-#carousel div.next {
-  z-index: 5;
-  left: 70%;
-  transform: translateY(50px) translateX(-50%);
-}
-#carousel div.next img {
-  width: 300px;
-}
-#carousel div.nextRightSecond {
-  z-index: 4;
-  left: 85%;
-  transform: translateY(50%) translateX(-50%);
-  opacity: 0.7;
-}
-#carousel div.nextRightSecond img {
-  width: 200px;
-}
-
-.buttons {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 10px;
-}
-
-*/
-
-
-
-/* Global */
-/** {
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
-  box-sizing: border-box;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-}
-*/
-
-.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.circleContainer{
-  width: 100%;
-  height: 100%;
-  margin-left: 40%;
-  margin-top: 20%; 
-}
-
-.circleani {
-    transform-style: preserve-3d;
-
-}
-
-.one {
-    width: 200px;
-    height: 200px;
-    border-radius: 500px;
-    border: 20px solid rgba(0,255,242,0.25);
-    animation: spin 2s infinite linear;
-}
-
-.two {
-    width: 160px;
-    height: 160px;
-    border-radius: 500px;
-    border: 20px solid rgba(255,0,78,0.25);
-    animation: spin 3s infinite linear;
-}
-
-.three {
-    width: 120px;
-    height: 120px;
-    border-radius: 500px;
-    border: 20px solid rgba(255,255,255,0.25);
-    animation: spin 4s infinite linear;
-}
-
-@keyframes spin {
-  0% {transform: rotateX(0deg) rotateY(0deg);}
-  50%{transform: rotateX(-180deg) rotateY(180deg);}
-  90% {transform: rotateX(0deg) rotateY(0deg);}
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.bicon{
-  opacity: .2;
-  color: #00FFD7;
-}
-
 
 
 
@@ -987,7 +673,11 @@ border: .5px solid rgba(242,242,242,0.03);
 
 /* Project tile hover & scroll-reveal */
 .projectholder {
+  box-sizing: border-box;
+  width: 100%;
+  scroll-margin-top: 80px;
   border-radius: 10px;
+  overflow: hidden;
   opacity: 0;
   transform: translateY(28px);
   transition: opacity .55s ease, transform .55s ease, box-shadow .35s ease;
@@ -1092,9 +782,6 @@ border: .5px solid rgba(242,242,242,0.03);
   overflow-y:auto;
 }
 
-.workProjectHideToggle{
-  display: none;
-}
 .workstext{
   margin-top: 1%;
   /*margin-left:18%;*/
@@ -1105,12 +792,6 @@ border: .5px solid rgba(242,242,242,0.03);
 .workoverlaytext{
   /*color: #515152;*/
   /*font-family: 'Great Vibes', cursive;*/
-}
-.projectholder{
-  box-sizing: border-box;
-  width: 100%;
-  scroll-margin-top: 80px;
-  /*border: solid white;*/
 }
 
 .phleftside{
@@ -1203,53 +884,15 @@ border: .5px solid rgba(242,242,242,0.03);
     /*float: left;*/
     border-radius: 4px;
 }
-/*
-
-.bottomdisplaypic{
-  width: 99.99%;
-  height:84%;
-  border: solid red;
-  background-image: url("./pic1.png");
-  background-repeat: no-repeat;
- background-size: cover;
- background-position: center;
-}
-*/
-
-.imgleft{
-  display: inline-block;
-  width: 40%;
-  height: 60%;
-  border: solid green;
-}
-.descriptionRight{
-  display: inline-block;
-  width: 59%;
-  height: 60%;
-  border: solid red;
-}
-.choice{
-  width: 99.99%;
-  height: 39.99%;
-  border: solid yellow;
-}
-
-
-
 .overlaytext{
   color: #515152;
   font-family: 'Great Vibes', cursive;
   pointer-events: none;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 .bodyText{
   margin-top:  5%;
   margin-left: 20%;
-}
-
-.bulbpic{
-  height: 40px;
-  width: 40px;
-  margin-left :25%;
 }
 
 .h1texttag{
@@ -1327,24 +970,6 @@ h2.webdevtext{
     font-family: "Open Sans",sans-serif;
     letter-spacing: 3px;
 }
-.contactmebtn{
-  position: absolute;
-  z-index: 8;
-    margin-left: 9%;
-    background-color: transparent;
-    color: #08fdd8;
-    font-size: 11px;
-    letter-spacing: 3px;
-    font-family: "Open Sans",sans-serif;
-    text-decoration: none;
-    padding: 6px 10px;
-    border: 1px solid #08fdd8;
-    margin-top: 40px;
-    float: left;
-    border-radius: 4px;
-}
-
-
 #contactForm {
   margin-top: 39px;
   margin-left: 18%;
@@ -1368,16 +993,10 @@ h2.webdevtext{
   padding: 8px 24px;
 }
 .inputfname{
-  margin-top: 39px;
-  position: absolute;
-  z-index: 8;
-  margin-left: 8%;
-
   background-color: #37393B;
   color: white;
   font-size: 12px;
   border: none;
-  width: 211px;
   height: 36px;
 }
 .contacttext {
@@ -1397,17 +1016,11 @@ input::placeholder {
 font-family: 'Source Sans Pro', sans-serif;
 }
 .textarea{
-   margin-top: 92px;
-  position: absolute;
-  z-index: 8;
-  margin-left: 8%;
   font-size: 12px;
   background-color: #37393B;
   color: white;
   border: none;
-  width: 311px;
   height: 86px;
-  
 }
 textarea::placeholder{
    font-size: 12px;
@@ -1418,9 +1031,6 @@ textarea::placeholder{
 font-family: 'Source Sans Pro', sans-serif;
 }
 .sendtextmsgbtn {
-    position: absolute;
-    z-index: 8;
-    margin-left: 8%;
     background-color: transparent;
     color: #08fdd8;
     font-size: 11px;
@@ -1429,8 +1039,6 @@ font-family: 'Source Sans Pro', sans-serif;
     text-decoration: none;
     padding: 6px 10px;
     border: 1px solid #08fdd8;
-    margin-top: 197px;
-    
     border-radius: 4px;
 }
 
@@ -1444,13 +1052,6 @@ font-family: 'Source Sans Pro', sans-serif;
   margin-top: 10%;
   
   }
-  .workProjectshowToggle{
-    display: none;
-  }
-  .workProjectHideToggle{
-    display: initial;
-  }
-
   .workdescriptiontext{
     margin-top: 1%;
      
@@ -1478,7 +1079,7 @@ font-family: 'Source Sans Pro', sans-serif;
     
   }
   .projectsection{
-    overflow-y: visible;: 
+    overflow-y: visible;
   }
   .divider{
     padding-top: 0vh;
@@ -1561,29 +1162,29 @@ font-family: 'Source Sans Pro', sans-serif;
     display: inline-block !important;
     font-size: 25px !important;
     margin-top: 0px;
-    color: #4D4D4E;
+    color: #8d8d8d;
   }
   .fa-code{
     display: inline-block !important;
     font-size: 25px !important;
     margin-top: 0px;
-    color: #4D4D4E;
+    color: #8d8d8d;
   }
   .fa-picture-o{
     display: inline-block !important;
     font-size: 25px !important;
     margin-top: 0px;
-    color: #4D4D4E;
+    color: #8d8d8d;
   }
   .fa-envelope-o{
     display: inline-block !important;
     font-size: 25px !important;
     margin-top: 0px;
-    color: #4D4D4E;
+    color: #8d8d8d;
   }
   .fa-github{
     display: inline-block !important;
-    color: #4D4D4E;
+    color: #8d8d8d;
     /*padding-left: 7%;*/
     padding-top: 31px;
     margin-right: 14%;
@@ -1593,13 +1194,13 @@ font-family: 'Source Sans Pro', sans-serif;
     margin-right: 14%;
     font-size: 18px;
     display: inline-block !important;
-    color: #4D4D4E;
+    color: #8d8d8d;
   }
   .fa-comment-o{
     margin-right: 14%;
     font-size: 18px;
     display: inline-block !important;
-    color: #4D4D4E;
+    color: #8d8d8d;
   }
 
   
@@ -1609,166 +1210,46 @@ font-family: 'Source Sans Pro', sans-serif;
 
 
 
-/*==========iphone query===============================================*/
+/*========== small screens: hero + section layout ============*/
 
-
-@media only screen 
-  and (min-device-width: 375px) 
-  and (max-device-width: 667px) 
-  and (-webkit-min-device-pixel-ratio: 2)
-  and (orientation: portrait) { 
-
-  html,body{
-    background: #252627 !important;
+@media (max-width: 768px) {
+  html, body{
+    background: #252627;
   }
-  #cont-cubo {
-    margin: 0px auto;
-    perspective: 600px;
-    animation: cont-cubo 10s infinite linear;
+  /* Hero and section text indent (ported from the old iPhone-only query) */
+  .bodyText, .h1texttag, .hitext, .stext, .webdevtext, .descriptionline,
+  .aboutsectiontext, .abtext, .contacttext {
+    margin-left: 10%;
+  }
+  #contactForm {
+    margin-left: 10%;
+    width: 80%;
   }
   .homecontainer {
-    vertical-align: top;
-    display: inline-block;
     width: 100%;
-    height: 70%;
   }
   .homecontainer2 {
-    margin-top: 0%;
-    vertical-align: top;
-    display: inline-block;
+    margin-top: 0;
     width: 100%;
     height: 50%;
     display: block;
   }
   .timelinediv {
-    height: 100%;
-    width: 100%;
-    margin-top: 0px;
-    margin-left: 0%;
+    margin-top: 0;
+    margin-left: 0;
     padding: 9px;
   }
   .timelinepic {
     width: 100%;
     height: 130px;
   }
-  .abtext {
-    margin-top: 2%;
-    font-size: 13px;
-    line-height: 18px;
-    color: #fff;
-    font-family: "Open Sans",sans-serif;
-    font-weight: 30;
-    margin-left: 10%;
+  #cont-cubo {
+    margin: 0 auto;
   }
-  .aboutsectiontext {
-    margin-top: 1%;
-    margin-left: 10%;
-    font-family: 'Poppins', sans-serif;
-    font-size: 50px;
-    color: #00FFD7;
-  }
-  .main{
-    background: #252627 !important;
-    overflow-x: hidden;
-    overflow-y: hidden;
-  }
-  .bodyText {
-    margin-top: 5%;
-    margin-left: 10%;
-  }
-  .h1texttag {
-      margin-top: 20%;
-      margin-left: 10%;
-  }
-  .hitext{
-    margin-top: 1%;
-    margin-left :10%;
-    font-family: 'Poppins', sans-serif;
-    font-size: 50px;
-    color: white;  
-  }
-  .descriptionline{
-    margin-left: 10%;
-    color: #8d8d8d;
-    margin-top: 9px;
-    font-weight: normal;
-    font-size: 11px;
-    font-family: "Open Sans",sans-serif;
-    letter-spacing: 3px;
-  }
-  .stext{
-    margin-top: 1%;
-    margin-left:10%;
-    font-family: 'Poppins', sans-serif;
-    font-size: 50px;
-    color: white; 
-  }
-  .webdevtext{
-    margin-top: 1%;
-    margin-left :10%;
-    font-family: 'Poppins', sans-serif;
-    font-size: 50px;
-    color: white;
-  }
-  .nav{
-    width: 100%;
-    height: 65px;
-    position: fixed;
-    z-index: 10;
-    top: 0; 
-  }
-  .left,.middle,.right{
-    display:inline-block;
-  }
-  .left{
+  /* Animated background is skipped by JS on small screens; hide the canvas too */
+  #particles-js canvas {
     display: none;
   }
-  .middle{
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-evenly !important;
-    flex-wrap: nowrap !important;
-    text-align:center;
-    min-width: 82%;
-    height: 70px;
-    background-color: #181818;
-    padding: 0;
-  }
-  .right{
-    display: none;
-    text-align: center;
-    min-width: 0%;
-    min-height: 19.9%;
-    border:1px solid green;
-    background-color: #181818;
-  }
-  #particles-js{
-    width: 0%;
-    height: 0%;
-    background-color:#252627;
-    background-image: url('');
-    background-size: cover;
-    background-position: 50% 50%;
-    background-repeat: no-repeat;
-  }
-  body .dot {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 10px;
-    height: 10px;
-    margin-top: -5px;
-    margin-left: 26px;
-    border-radius: 50%;
-    z-index: -1;
-    box-shadow: 30px 0 0 #ccc, 60px 0 0 #ccc, 90px 0 0 #ccc, 120px 0 0 #ccc, 150px 0 0 #ccc;
-    -webkit-animation: r-to-l 0.4s infinite;
-    -moz-animation: r-to-l 0.4s infinite;
-    -o-animation: r-to-l 0.4s infinite;
-    animation: r-to-l 0.4s infinite;
-  }
-
 }
 
 
@@ -2410,19 +1891,6 @@ a {
   to { transform: rotate(360deg); }
 }
 
-/* Improved project cards on hover */
-.projectholder {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.projectholder:hover {
-  transform: translateY(-5px);
-}
-
-/* Better contrast for readability */
-.overlaytext {
-  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-}
 
 /* Sticky nav hint */
 .nav {
@@ -2581,12 +2049,6 @@ a {
 }
 
 /* About CTA buttons removed per user request */
-
-/* Enhanced project cards with better hover state */
-.projectholder {
-  border-radius: 8px;
-  overflow: hidden;
-}
 
 .workdescriptiontext {
   line-height: 1.7;
@@ -2751,5 +2213,38 @@ a {
   
   .projectimagesdesktop, .projectimagesmobile {
     max-width: 320px;
+  }
+}
+
+/* Fluid hero type: 50px on desktop, scales down on narrow screens */
+.hitext, .stext, .webdevtext, .aboutsectiontext, .contacttext {
+  font-size: clamp(32px, 9vw, 50px);
+}
+
+/* Social links in the contact section (reachable on mobile, where the nav's .right bar is hidden) */
+.contact-social {
+  margin-left: 18%;
+  margin-top: 25px;
+  display: flex;
+  gap: 18px;
+  position: relative;
+  z-index: 8;
+}
+.contact-social a {
+  color: #8d8d8d;
+  font-size: 22px;
+  transition: color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.contact-social a:hover {
+  color: #08fdd8;
+}
+@media (max-width: 768px) {
+  .contact-social {
+    margin-left: 10%;
   }
 }
