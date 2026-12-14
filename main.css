@@ -1290,7 +1290,13 @@ border: .5px solid rgba(242,242,242,0.03);
   margin-left:18%;
   font-family: 'Poppins', sans-serif;
   font-size: 50px;
-  color: white; 
+  color: white;
+}
+/* Hero heading tags: match the old <p> line spacing/weight exactly */
+h1.stext,
+h2.webdevtext{
+  margin-bottom: 1em;
+  font-weight: 600;
 }
 .aboutsectiontext{
   margin-top: 1%;

@@ -397,9 +397,13 @@ $('#contactForm').on('submit', function(e) {
 
   function showFinalText() {
     typingPlayed = true;
-    document.querySelectorAll('#homesection .typing-line').forEach(function (el) {
+    var lines = document.querySelectorAll('#homesection .typing-line');
+    lines.forEach(function (el) {
       el.innerHTML = el.getAttribute('data-typed') || '';
     });
+    if (lines.length) {
+      lines[lines.length - 1].innerHTML += '<span class="typing-cursor steady"></span>';
+    }
     startFloatingKeywords();
   }
 
