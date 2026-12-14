@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <!-- Primary Meta Tags -->
   <title>Sim Gill — Principal Software Engineer | React, React Native, TypeScript, AI/ML</title>
@@ -36,18 +36,25 @@
   <link rel="icon" type="image/png" href="./s.png">
   
   <!-- Stylesheets -->
-  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:200" rel="stylesheet">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css?family=Raleway:300" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css?family=Poppins:600" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css?family=Great+Vibes" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@200&family=Open+Sans:wght@300&family=Raleway:wght@300&family=Poppins:wght@600&family=Great+Vibes&display=swap" rel="stylesheet">
   <link rel="stylesheet"
   href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css"
   integrity="sha384-OHBBOqpYHNsIqQy8hL1U+8OXf9hH6QRxi0+EODezv82DfnZoV7qoHAZDwMwEJvSw"
   crossorigin="anonymous">
   <link rel="stylesheet" media="screen" href="main.css">
-  
+  <noscript>
+    <style>
+      /* No-JS: show every section stacked so all content stays reachable */
+      .hidden { display: block !important; }
+      .htmlTextOverlay { position: relative; height: auto; min-height: 60vh; }
+      .homecontainer3 { position: relative; height: auto; }
+      .projectholder { opacity: 1; transform: none; }
+      .typing-cursor { display: none; }
+    </style>
+  </noscript>
+
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
@@ -121,30 +128,28 @@
 <!-- User Navigation  -->
   <section class="NavigationCollumn">
     <div class="nav">
-      <div class="left"><img class="sLogoPic" src="./s.png"><p class="simtext bounce">Sim</p></div>
-      <div class="middle">
+      <div class="left"><img class="sLogoPic" src="./s.png" alt="" width="30" height="50"><p class="simtext bounce">Sim</p></div>
+      <nav class="middle" aria-label="Primary">
         <div class="divider"></div>
-        <div class="homeIconDiv ">
-          <i  id="homeid" class="fa fa-home fa-lg grey " aria-hidden="true"></i>
-        </div>
-        <div class="aboutIconDiv">
-          <i id="aboutid" class="fa fa-user-secret fa-lg grey " aria-hidden="true"></i>
-        </div>
-        <div class="skillsIconDiv">
-          <i id="skillsid" class="fa fa-code fa-lg grey " aria-hidden="true"></i>
-        </div>
-        <div class="workIconDiv">
-          <i id="workiconid" class="fa fa-picture-o fa-lg grey " aria-hidden="true"></i>
-        </div>
-        <div class="contactIconDiv">
-          <i id="contactid" class="fa fa-envelope-o fa-lg  grey" aria-hidden="true"></i>
-        </div>
-      </div>
+        <button type="button" class="homeIconDiv" id="homeid" aria-label="Home" aria-current="page">
+          <i class="fa fa-home fa-lg grey " aria-hidden="true"></i>
+        </button>
+        <button type="button" class="aboutIconDiv" id="aboutid" aria-label="About">
+          <i class="fa fa-user-secret fa-lg grey " aria-hidden="true"></i>
+        </button>
+        <button type="button" class="skillsIconDiv" id="skillsid" aria-label="Skills">
+          <i class="fa fa-code fa-lg grey " aria-hidden="true"></i>
+        </button>
+        <button type="button" class="workIconDiv" id="workiconid" aria-label="Work">
+          <i class="fa fa-picture-o fa-lg grey " aria-hidden="true"></i>
+        </button>
+        <button type="button" class="contactIconDiv" id="contactid" aria-label="Contact">
+          <i class="fa fa-envelope-o fa-lg  grey" aria-hidden="true"></i>
+        </button>
+      </nav>
       <div class="right">
-        <a href="https://github.com/simgill13" target="_blank"><i class="fa fa-github" aria-hidden="true"></i></a>
-        <a href="https://www.linkedin.com/in/Sim-G-Top-Candidate" target="_blank"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
-        <i  id="phonecall" class="fa fa-phone" aria-hidden="true"></i>
-
+        <a href="https://github.com/simgill13" target="_blank" rel="noopener" aria-label="Sim Gill on GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+        <a href="https://www.linkedin.com/in/Sim-G-Top-Candidate" target="_blank" rel="noopener" aria-label="Sim Gill on LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
       </div>
     </div>
   </section>
@@ -167,7 +172,7 @@
         <p class="overlaytext bodyText"> < body > </p>
         <p class="overlaytext h1texttag bounce"> < h1 > </p>
         <p class="overlaytext hitext typing-line" data-typed="Hi,">Hi,</p>
-        <h1 class="overlaytext stext typing-line" data-typed="I'm <span id=&quot;sletter&quot; class=&quot;specials&quot;>S</span>im,">I'm <span id="sletter" class="specials">S</span>im,</h1>
+        <h1 class="overlaytext stext typing-line" data-typed="I'm <span class=&quot;specials&quot;>S</span>im,">I'm <span class="specials">S</span>im,</h1>
         <h2 class="overlaytext webdevtext typing-line" data-typed="Principal Software &amp; <span class=&quot;ai-glow&quot;>AI</span> Engineer">Principal Software &amp; <span class="ai-glow">AI</span> Engineer</h2>
         <p class="overlaytext descriptionline typing-line" data-typed="React / React Native (Swift &amp; Kotlin) / TypeScript / Node / Python / C++ / Rust / AI">React / React Native (Swift &amp; Kotlin) / TypeScript / Node / Python / C++ / Rust / AI<span class="typing-cursor steady"></span></p>
         <div class="cta-buttons">
@@ -191,7 +196,7 @@
       <div class="homecontainer">
         <p class="overlaytext bodyText"> < body > </p>
         <p class="overlaytext h1texttag bounce"> < h1 > </p>
-        <p class="overlaytext aboutsectiontext animated fadeInRight"> About Me </p>
+        <h2 class="overlaytext aboutsectiontext animated fadeInRight"> About Me </h2>
         <p class="overlaytext abtext highlight-stat"> I'm a Principal Software Engineer with <strong class="stat-highlight">10+ years</strong> building production web &#38 mobile experiences — from Information Architect to leading engineering teams.</p>
         <p class="overlaytext abtext"> Most recently I spent <strong class="stat-highlight">5+ years at Stockpile</strong> as Principal Engineer, scaling the React Native app to <strong class="stat-highlight">+300% MAU/DAU growth</strong> and shipping Apple Pay, Samsung Pay, Plaid, Forter, and Prove integrations.</p>
         <p class="overlaytext abtext"> Previously at <strong>IPSoft (Amelia AI)</strong>, <strong>eBay</strong>, NMI, and <strong>Hilton</strong> — where our HHonors mobile app was <span class="achievement-badge">featured at Google I/O 2015</span>.</p>
@@ -202,7 +207,7 @@
       </div>
       <div class="homecontainer2">
         <div class="timelinediv">
-          <img class="timelinepic" src="./timeline.png">
+          <img class="timelinepic" src="./timeline.png" alt="Sim Gill's career timeline" width="563" height="205" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -216,7 +221,7 @@
       <div class="homecontainer">
         <p class="overlaytext bodyText"> < body > </p>
         <p class="overlaytext h1texttag bounce"> < h1 > </p>
-        <p class="overlaytext aboutsectiontext animated fadeInRight"> Skills &#38 Experience </p>
+        <h2 class="overlaytext aboutsectiontext animated fadeInRight"> Skills &#38 Experience </h2>
         
         <p class="overlaytext abtext"> <strong class="ai-glow">AI &#38 LLM Implementation:</strong> Large language models (LLMs), retrieval-augmented generation (RAG), OpenAI API, Claude API, prompt engineering, context engineering, embeddings, vector search, agent workflows, tool calling, function calling, evaluation frameworks, model quality testing, AI safety, production deployment.</p>
         
@@ -251,11 +256,12 @@
   <!-- work section  -->
   <section>
     <div id="worksection" class="htmlTextOverlay hidden smallerScreen projectsection ">
+      <h2 class="sr-only">Work Experience</h2>
       <div id="worksectionprojectsdiv" class="homecontainer3 animated fadeIn">
 
         <div class="projectholder ">
           <div  class="phleftside showHideToggle" style="display:inline-flex; flex-direction:column; justify-content:center; align-items:center;">
-            <p class="workoverlaytext workstext" style="margin-top:0;"> <span  id="sletter" class="specials ai-glow">G</span>2i </p>
+            <p class="workoverlaytext workstext" style="margin-top:0;"> <span  class="specials ai-glow">G</span>2i </p>
             <p class="worktext">Staff Software Engineer</p>
             <p class="worktext" style="font-size:14px; color:#999; margin-top:5px;">Dec 2025 - Present</p>
           </div><div class="phrightside">
@@ -269,14 +275,14 @@
             <p class="techstacktext">
               TypeScript | Python | AI/LLM | Rapid prototyping | Evaluation frameworks | Production deployment.
             </p>
-            <a href="https://www.g2i.co/" target="_blank"><button class="demobtn">Visit G2i</button></a>
+            <a href="https://www.g2i.co/" target="_blank" rel="noopener"><button class="demobtn">Visit G2i</button></a>
 
           </div> 
         </div>
 
         <div class="projectholder ">
           <div  class="phleftside showHideToggle" style="display:inline-flex; flex-direction:column; justify-content:center; align-items:center;">
-            <p class="workoverlaytext workstext" style="margin-top:0;"> <span  id="sletter" class="specials ">S</span>tockpile </p>
+            <p class="workoverlaytext workstext" style="margin-top:0;"> <span  class="specials ">S</span>tockpile </p>
             <p class="worktext">Principal Software Engineer</p>
             <p class="worktext" style="font-size:14px; color:#999; margin-top:5px;">Apr 2020 - Dec 2025</p>
             <div class="stats-grid">
@@ -297,15 +303,15 @@
             <p class="techstacktext">
               React Native | TypeScript | Swift | Kotlin | Node.js | Express | AWS | Plaid | Apple Pay | Samsung Pay.
             </p>
-            <a href="https://www.stockpile.com/" target="_blank"><button class="demobtn">Visit Stockpile</button></a>
+            <a href="https://www.stockpile.com/" target="_blank" rel="noopener"><button class="demobtn">Visit Stockpile</button></a>
 
           </div> 
         </div>
 
         <div class="projectholder ">
           <div  class="phleftside showHideToggle">
-            <img class="projectimagesdesktop" src="./hireahuman.png" alt="Hire a Human platform">
-            <p class="workoverlaytext workstext"> <span  id="sletter" class="specials ">H</span>ire a Human </p>
+            <img class="projectimagesdesktop" src="./hireahuman.webp" alt="Hire a Human platform" width="640" height="400" loading="lazy" decoding="async">
+            <p class="workoverlaytext workstext"> <span  class="specials ">H</span>ire a Human </p>
             <p class="worktext">AI agents meet the real world</p>
           </div><div class="phrightside">
             
@@ -314,15 +320,15 @@
             <p class="techstacktext">
               React | TypeScript | Next.js | Node.js | REST API | Real-time updates | Geolocation.
             </p>
-            <a href="https://hireahuman.ca/" target="_blank"><button class="demobtn">Visit Hire a Human</button></a>
+            <a href="https://hireahuman.ca/" target="_blank" rel="noopener"><button class="demobtn">Visit Hire a Human</button></a>
 
           </div> 
         </div>
 
         <div class="projectholder ">
           <div  class="phleftside showHideToggle">
-            <img class="projectimagesdesktop" src="./virtualvacay.png">
-            <p class="workoverlaytext workstext"> <span  id="sletter" class="specials ">V</span>irtual Vacay </p>
+            <img class="projectimagesdesktop" src="./virtualvacay.webp" alt="Virtual Vacay project screenshot" width="640" height="531" loading="lazy" decoding="async">
+            <p class="workoverlaytext workstext"> <span  class="specials ">V</span>irtual Vacay </p>
             <p class="worktext">Explore the world and sounds</p>
           </div><div class="phrightside">
             
@@ -331,16 +337,15 @@
             <p class="techstacktext">
               React Router | Redux | React.js | JavaScript | JQuery | Node.js | MongoDB.
             </p>
-            <a href="https://github.com/simgill13/breaze" target="_blank"><button class="githubbtn">Github</button></a>
-            <a href="https://virtualvacation1.herokuapp.com/" target="_blank"><button class="demobtn">Demo</button></a>
+            <a href="https://github.com/simgill13/breaze" target="_blank" rel="noopener"><button class="githubbtn">Github</button></a>
 
           </div> 
         </div>
 
 
-        <div class="projectholder workProjectshowToggle">
+        <div class="projectholder">
           <div class="phrightside">
-            
+
             <p class="workdescriptiontext">Built React, React Native, and Node.js features for Amelia, an enterprise AI automation and conversational experience platform.</p>
             <ul class="work-bullets">
               <li>Integrated bpmn.io to capture business process workflows as XML and support script execution and deployment for automation use cases</li>
@@ -352,11 +357,11 @@
             <p class="techstacktext">
               React | React Native | Redux | Node.js | Webpack | bpmn.io | MongoDB.
             </p>
-            <a href="https://amelia.com/" target="_blank"><button class="demobtn">Visit Amelia</button></a>
+            <a href="https://amelia.com/" target="_blank" rel="noopener"><button class="demobtn">Visit Amelia</button></a>
 
           </div><div class="phleftside showHideToggle" style="display:inline-flex; flex-direction:column; justify-content:center; align-items:center;">
-            <img class="projectimagesdesktop" src="./ai-icon.jpg">
-            <p class="workoverlaytext workstext"> <span  id="sletter" class="specials ">I</span>Psoft (Amelia) </p>
+            <img class="projectimagesdesktop" src="./ai-icon.webp" alt="IPSoft Amelia AI" width="512" height="512" loading="lazy" decoding="async">
+            <p class="workoverlaytext workstext"> <span  class="specials ">I</span>Psoft (Amelia) </p>
             <p class="worktext">Senior Software Engineer</p>
             <p class="worktext" style="font-size:14px; color:#999; margin-top:5px;">Jan 2018 - Apr 2020</p>
           </div> 
@@ -367,8 +372,8 @@
 
         <div class="projectholder ">
           <div  class="phleftside showHideToggle" style="display:inline-flex; flex-direction:column; justify-content:center; align-items:center;">
-            <img class="projectimagesdesktop" src="./ebay-512.png">
-            <p class="workoverlaytext workstext"> <span  id="sletter" class="specials ">E</span>Bay </p>
+            <img class="projectimagesdesktop" src="./ebay-512.webp" alt="eBay" width="440" height="440" loading="lazy" decoding="async">
+            <p class="workoverlaytext workstext"> <span  class="specials ">E</span>Bay </p>
             <p class="worktext">Software Engineer</p>
             <p class="worktext" style="font-size:14px; color:#999; margin-top:5px;">Apr 2017 - Jan 2018</p>
           </div><div class="phrightside">
@@ -383,7 +388,7 @@
             <p class="techstacktext">
               React Native | Node.js | Angular | JavaScript | iOS | Android | Auth.
             </p>
-            <a href="https://www.ebay.com/" target="_blank"><button class="demobtn">Visit eBay</button></a>
+            <a href="https://www.ebay.com/" target="_blank" rel="noopener"><button class="demobtn">Visit eBay</button></a>
 
           </div> 
         </div>
@@ -400,10 +405,10 @@
             <p class="techstacktext">
               React | Node.js | MongoDB | PostgreSQL | AWS | Firebase | Full-stack development.
             </p>
-            <a href="https://www.upwork.com/" target="_blank"><button class="demobtn">View Platform</button></a>
+            <a href="https://www.upwork.com/" target="_blank" rel="noopener"><button class="demobtn">View Platform</button></a>
 
           </div><div class="phleftside showHideToggle" style="display:inline-flex; flex-direction:column; justify-content:center; align-items:center;">
-            <p class="workoverlaytext workstext"> <span  id="sletter" class="specials ">U</span>pwork </p>
+            <p class="workoverlaytext workstext"> <span  class="specials ">U</span>pwork </p>
             <p class="worktext">Independent Consultant</p>
             <p class="worktext" style="font-size:14px; color:#999; margin-top:5px;">Aug 2016 - Present (Concurrent)</p>
           </div> 
@@ -411,7 +416,7 @@
 
         <div class="projectholder ">
           <div  class="phleftside showHideToggle" style="display:inline-flex; flex-direction:column; justify-content:center; align-items:center;">
-            <p class="workoverlaytext workstext"> <span  id="sletter" class="specials ">N</span>MI </p>
+            <p class="workoverlaytext workstext"> <span  class="specials ">N</span>MI </p>
             <p class="worktext">Software Engineer / Sr. Product Manager</p>
             <p class="worktext" style="font-size:14px; color:#999; margin-top:5px;">Jan 2016 - May 2016</p>
           </div><div class="phrightside">
@@ -439,57 +444,31 @@
             <p class="techstacktext">
               iOS | Android | Mobile development | Sprint planning | Product management | App features.
             </p>
-            <a href="https://www.hilton.com/en/hilton-honors/" target="_blank"><button class="demobtn">Visit Hilton Honors</button></a>
+            <a href="https://www.hilton.com/en/hilton-honors/" target="_blank" rel="noopener"><button class="demobtn">Visit Hilton Honors</button></a>
 
           </div><div class="phleftside showHideToggle" style="display:inline-flex; flex-direction:column; justify-content:center; align-items:center;">
-            <p class="workoverlaytext workstext"> <span  id="sletter" class="specials ">H</span>ilton </p>
+            <p class="workoverlaytext workstext"> <span  class="specials ">H</span>ilton </p>
             <p class="worktext">Lead Information Architect / Mobile Developer</p>
             <p class="worktext" style="font-size:14px; color:#999; margin-top:5px;">Aug 2014 - Jan 2016</p>
           </div> 
         </div>
         
 
-        <!-- Only shown on smaller screen sizes -->
-
-
-        <div class="projectholder workProjectHideToggle  ">
-          <div class="phleftside ">
-            <img class="projectimagesdesktop" src="./skyhigh.png">
-            <p class="workoverlaytext workstext"> <span  id="sletter" class="specials ">S</span>ky High Vacay </p>
+        <div class="projectholder">
+          <div class="phleftside showHideToggle">
+            <img class="projectimagesdesktop" src="./skyhigh.webp" alt="Sky High Vacay project screenshot" width="640" height="531" loading="lazy" decoding="async">
+            <p class="workoverlaytext workstext"> <span  class="specials ">S</span>ky High Vacay </p>
             <p class="worktext">Keep your clients up to date with Sky High.</p>
           </div><div class="phrightside">
-            
+
             <p class="workdescriptiontext">Sky High uses React in creating a clean UI for clients.</p>
             <p class="techstacktitle">Tech Stack:</p>
             <p class="techstacktext">
               React Router | Redux | React.js | JavaScript | JQuery | Node.js | MongoDB.
             </p>
-            <a href="https://github.com/simgill13/skyhigh-construction" target="_blank"><button class="githubbtn">Github</button></a>
-            <a href="https://pure-scrubland-95669.herokuapp.com/#/" target="_blank"><button class="demobtn">Demo</button></a>
+            <a href="https://github.com/simgill13/skyhigh-construction" target="_blank" rel="noopener"><button class="githubbtn">Github</button></a>
 
-          </div> 
-        </div>
-
-
-
-
-
-         <div class="projectholder workProjectshowToggle">
-          <div class="phrightside">
-            
-            <p class="workdescriptiontext">Sky High uses React in creating a clean UI for clients.</p>
-            <p class="techstacktitle">Tech Stack:</p>
-            <p class="techstacktext">
-              React Router | Redux | React.js | JavaScript | JQuery | Node.js | MongoDB.
-            </p>
-            <a href="https://github.com/simgill13/skyhigh-construction" target="_blank"><button class="githubbtn">Github</button></a>
-            <a href="https://pure-scrubland-95669.herokuapp.com/#/" target="_blank"><button class="demobtn">Demo</button></a>
-
-          </div><div class="phleftside showHideToggle">
-            <img class="projectimagesdesktop" src="./skyhigh.png">
-            <p class="workoverlaytext workstext"> <span  id="sletter" class="specials ">S</span>ky High </p>
-            <p class="worktext">Keep your clients up to date with Sky High</p>
-          </div> 
+          </div>
         </div>
 
 
@@ -497,8 +476,8 @@
 
         <div class="projectholder ">
           <div class="phleftside showHideToggle">
-            <img class="projectimagesmobile" src="./f.png">
-            <p class="workoverlaytext workstext"> <span  id="sletter" class="specials ">S</span>.D.S </p>
+            <img class="projectimagesmobile" src="./f.webp" alt="S.D.S iOS app screenshot" width="379" height="741" loading="lazy" decoding="async">
+            <p class="workoverlaytext workstext"> <span  class="specials ">S</span>.D.S </p>
             <p class="worktext">A ios social app intended to spark converseration</p>
           </div><div class="phrightside">
             
@@ -507,52 +486,27 @@
             <p class="techstacktext">
               Expo | Redux | React.js | JavaScript | React-Native | Node.js | MongoDB.
             </p>
-            <a href="https://github.com/simgill13/SDS-ios-app" target="_blank"><button class="githubbtn">Github</button></a>
-            <a href="https://expo.io/@tchayes/Stop-Drop-Selfie" target="_blank"><button class="demobtn">Demo</button></a>
+            <a href="https://github.com/simgill13/SDS-ios-app" target="_blank" rel="noopener"><button class="githubbtn">Github</button></a>
 
           </div> 
         </div>
 
 
-        <!-- only shown on smaller screens -->
-
-         <div class="projectholder workProjectHideToggle  ">
-          <div class="phleftside ">
-            <img class="projectimagesdesktop" src="./spacerep.png">
-            <p class="workoverlaytext workstext"> <span  id="sletter" class="specials ">M</span>em Eye Q </p>
+        <div class="projectholder">
+          <div class="phleftside showHideToggle">
+            <img class="projectimagesdesktop" src="./spacerep.webp" alt="Mem Eye Q project screenshot" width="640" height="532" loading="lazy" decoding="async">
+            <p class="workoverlaytext workstext"> <span  class="specials ">M</span>em Eye Q </p>
             <p class="worktext">Learn a new language at a rapid pace.</p>
           </div><div class="phrightside">
-            
+
             <p class="workdescriptiontext">MemEye Q uses React and a space repetition algorithm.</p>
             <p class="techstacktitle">Tech Stack:</p>
             <p class="techstacktext">
               React Router | Redux | React.js | JavaScript | JQuery | Node.js | MongoDB.
             </p>
-            <a href="https://github.com/simgill13/memeyetwo" target="_blank"><button class="githubbtn">Github</button></a>
-            <a href="https://stormy-woodland-25511.herokuapp.com" target="_blank"><button class="demobtn">Demo</button></a>
+            <a href="https://github.com/simgill13/memeyetwo" target="_blank" rel="noopener"><button class="githubbtn">Github</button></a>
 
-          </div> 
-        </div>
-
-
-
-
-         <div class="projectholder workProjectshowToggle ">
-          <div class="phrightside">
-            
-            <p class="workdescriptiontext">MemEye Q uses React and a space repetition algorithm.</p>
-            <p class="techstacktitle">Tech Stack:</p>
-            <p class="techstacktext">
-              React Router | Redux | React.js | JavaScript | JQuery | Node.js | MongoDB.
-            </p>
-            <a href="https://github.com/simgill13/memeyetwo" target="_blank"><button class="githubbtn">Github</button></a>
-            <a href="https://stormy-woodland-25511.herokuapp.com" target="_blank"><button class="demobtn">Demo</button></a>
-
-          </div><div class="phleftside showHideToggle">
-            <img class="projectimagesdesktop" src="./spacerep.png">
-            <p class="workoverlaytext workstext"> <span  id="sletter" class="specials ">M</span>em Eye Q </p>
-            <p class="worktext">Learn a new language at a rapid pace.</p>
-          </div> 
+          </div>
         </div>
 
 
@@ -562,8 +516,8 @@
 
           <div class="projectholder ">
           <div class="phleftside showHideToggle">
-            <p><img class="projectimagesmobile" src="./discover.png"></p>
-            <p class="workoverlaytext workstext"> <span  id="sletter" class="specials ">D</span>isCover </p>
+            <p><img class="projectimagesmobile" src="./discover.webp" alt="DisCover iOS app screenshot" width="480" height="987" loading="lazy" decoding="async"></p>
+            <p class="workoverlaytext workstext"> <span  class="specials ">D</span>isCover </p>
             <p class="worktext">Find yourself the right career</p>
           </div><div class="phrightside">
             
@@ -572,8 +526,8 @@
             <p class="techstacktext">
               Expo | Redux | React.js | JavaScript | React-Native | Node.js | MongoDB.
             </p>
-            <a href="https://github.com/simgill13/Discover-ios-React-Native" target="_blank"><button class="githubbtn">Github</button></a>
-            <button class="demobtn">Coming soon</button>
+            <a href="https://github.com/simgill13/Discover-ios-React-Native" target="_blank" rel="noopener"><button class="githubbtn">Github</button></a>
+            <button class="demobtn" disabled>Coming soon</button>
 
           </div> 
         </div>
@@ -590,7 +544,7 @@
       <div id="contactwallasection" class="homecontainer ">
         <p class="overlaytext bodyText"> < body > </p>
         <p class="overlaytext h1texttag bounce"> < h1 > </p>
-        <p class="overlaytext contacttext animated fadeInRight"> Contact me</p>
+        <h2 class="overlaytext contacttext animated fadeInRight"> Contact me</h2>
         <form id="contactForm" action="https://formsubmit.co/ajax/simgill89@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="New message from simgill.io">
           <input type="hidden" name="_template" value="table">
@@ -601,6 +555,11 @@
           <button id="sendtextbtnid" class="sendtextmsgbtn" type="submit">Send</button>
           <p id="formStatus" class="overlaytext" style="display:none; margin-top:10px;"></p>
         </form>
+        <div class="contact-social">
+          <a href="https://github.com/simgill13" target="_blank" rel="noopener" aria-label="Sim Gill on GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/Sim-G-Top-Candidate" target="_blank" rel="noopener" aria-label="Sim Gill on LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+          <a href="mailto:simgill89@gmail.com" aria-label="Email Sim Gill"><i class="fa fa-envelope-o" aria-hidden="true"></i></a>
+        </div>
         <p class="overlaytext closeh1tag"> < /h1 > </p>
         <p class="overlaytext closebodytag "> < /body ></p>
         <p class="overlaytext closehtmltag "> < /html ></p>
@@ -678,20 +637,9 @@
 
 <script src="https://use.fontawesome.com/b9c53e7f36.js"></script>
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@3/tsparticles.slim.bundle.min.js"></script>
 <script src="./app.js"></script>
- <script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-  ga('create', 'UA-103163988-1', 'auto');
-  ga('send', 'pageview');
-
-</script>
 
 
 
