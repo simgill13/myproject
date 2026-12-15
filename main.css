@@ -2262,7 +2262,9 @@ a {
   transform: translateY(-50%);
   width: min(46vw, 660px);
   height: min(86vh, 660px);
-  z-index: 1;
+  /* z 0 ties with the fixed particles canvas; the canvas is later in DOM,
+     so the plexus field paints OVER the globe and flows through the region */
+  z-index: 0;
   pointer-events: none;
   opacity: 0;
   transition: opacity 1.4s ease;

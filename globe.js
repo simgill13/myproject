@@ -163,27 +163,20 @@
     var group = new THREE.Group();
     scene.add(group);
 
-    var ambient = new THREE.AmbientLight(0xffffff, 0.94);
-    var sun = new THREE.DirectionalLight(0xffffff, 0.5);
-    sun.position.set(-2.2, 1.1, 2.4);
-    scene.add(ambient, sun);
-
-    // Earth
+    // Unlit material: the duotone's oceans render at EXACTLY the page
+    // background color, so the sphere has no visible "disc" — only
+    // continents, marker and glow float over the page.
     var RADIUS = 1;
-    var earthMat = new THREE.MeshPhongMaterial({
-      color: 0x24454f,
-      shininess: 9,
-      specular: new THREE.Color(0x1c2b33)
-    });
+    var earthMat = new THREE.MeshBasicMaterial({ color: 0x25282a });
     var earth = new THREE.Mesh(
       new THREE.SphereGeometry(RADIUS, isSmall ? 56 : 72, isSmall ? 40 : 52),
       earthMat
     );
     group.add(earth);
 
-    // Atmosphere rim glow (theme teal-blue)
+    // Atmosphere rim glow (theme teal) — tight, soft feather hugging the sphere
     var atmosphere = new THREE.Mesh(
-      new THREE.SphereGeometry(RADIUS * 1.055, 48, 32),
+      new THREE.SphereGeometry(RADIUS * 1.045, 48, 32),
       new THREE.ShaderMaterial({
         uniforms: { glowColor: { value: new THREE.Color(0x10cfc0) } },
         vertexShader:
@@ -192,8 +185,8 @@
           ' gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
         fragmentShader:
           'varying vec3 vNormal; uniform vec3 glowColor;' +
-          'void main(){ float i = pow(max(0.0, 0.66 - dot(vNormal, vec3(0.0, 0.0, 1.0))), 3.2);' +
-          ' gl_FragColor = vec4(glowColor, 1.0) * i * 0.85; }',
+          'void main(){ float i = pow(max(0.0, 0.72 - dot(vNormal, vec3(0.0, 0.0, 1.0))), 4.5);' +
+          ' gl_FragColor = vec4(glowColor, 1.0) * i * 0.55; }',
         side: THREE.BackSide,
         blending: THREE.AdditiveBlending,
         transparent: true,
@@ -368,8 +361,8 @@
       },
       undefined,
       function () {
-        // Texture failed: still show the wireframe-less globe with base color
-        earthMat.color.set(0x24454f);
+        // Texture failed: keep the bg-toned base color (near-invisible sphere)
+        earthMat.color.set(0x25282a);
         textureLoaded = true;
         reveal();
         if (reducedMotion) applyStaticState();
