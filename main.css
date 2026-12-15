@@ -2248,3 +2248,57 @@ a {
     margin-left: 10%;
   }
 }
+
+/* ============================================
+   Hero globe (Three.js Earth, decorative)
+   ============================================ */
+
+/* Desktop: right half of the hero, floating in the particle field.
+   pointer-events none so text/CTAs stay fully interactive. */
+#globe-container {
+  position: absolute;
+  top: 50%;
+  right: 1vw;
+  transform: translateY(-50%);
+  width: min(46vw, 660px);
+  height: min(86vh, 660px);
+  /* z 0 ties with the fixed particles canvas; the canvas is later in DOM,
+     so the plexus field paints OVER the globe and flows through the region */
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  background: none; /* canvas is fully transparent; sphere floats on the page bg */
+}
+
+#globe-container.globe-on {
+  opacity: 1;
+}
+
+#globe-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Mobile: full-bleed globe anchored LOW so it sits behind the CTA
+   buttons instead of competing with the hero headline. */
+@media (max-width: 768px) {
+  #globe-container {
+    top: 68%;
+    right: 50%;
+    transform: translate(50%, -50%);
+    width: 100vw;
+    height: 100vh;
+    background: none;
+  }
+  #globe-container.globe-on {
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #globe-container {
+    transition: none;
+  }
+}

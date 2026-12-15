@@ -184,6 +184,8 @@
         <p class="overlaytext closebodytag "> < /body ></p>
         <p class="overlaytext closehtmltag "> < /html ></p>
       </div>
+      <!-- Decorative Three.js Earth: geolocates the visitor and zooms in (globe.js, lazy-loaded) -->
+      <div id="globe-container" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -640,6 +642,8 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@3/tsparticles.slim.bundle.min.js"></script>
 <script src="./app.js"></script>
+<!-- Hero globe: module scripts are deferred; three.js + texture lazy-load after first paint -->
+<script type="module" src="./globe.js"></script>
 
 
 
