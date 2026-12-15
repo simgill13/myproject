@@ -2281,10 +2281,11 @@ a {
   height: 100% !important;
 }
 
-/* Mobile: full-bleed globe centered behind the hero text, dimmed
-   so the headline keeps its contrast. */
+/* Mobile: full-bleed globe anchored LOW so it sits behind the CTA
+   buttons instead of competing with the hero headline. */
 @media (max-width: 768px) {
   #globe-container {
+    top: 68%;
     right: 50%;
     transform: translate(50%, -50%);
     width: 100vw;
