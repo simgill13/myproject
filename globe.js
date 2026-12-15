@@ -2,8 +2,9 @@
    Hero globe: lazy Three.js Earth that geolocates the visitor
    (shared ipapi.co lookup from app.js -> timezone estimate ->
    slow rotation) and zooms to their area. Decorative only.
-   Texture: assets/earth-blue-marble.jpg — NASA Visible Earth
-   "Blue Marble" (public domain), downscaled to 1600x800.
+   Texture: assets/earth-duotone.jpg — site-palette duotone baked
+   from NASA Visible Earth "Blue Marble" + land/ocean mask
+   (public domain sources), 1600x800.
    three.js r187 (MIT) vendored in vendor/.
    ========================================================== */
 (function () {
@@ -162,8 +163,8 @@
     var group = new THREE.Group();
     scene.add(group);
 
-    var ambient = new THREE.AmbientLight(0xffffff, 0.62);
-    var sun = new THREE.DirectionalLight(0xffffff, 1.35);
+    var ambient = new THREE.AmbientLight(0xffffff, 0.94);
+    var sun = new THREE.DirectionalLight(0xffffff, 0.5);
     sun.position.set(-2.2, 1.1, 2.4);
     scene.add(ambient, sun);
 
@@ -184,7 +185,7 @@
     var atmosphere = new THREE.Mesh(
       new THREE.SphereGeometry(RADIUS * 1.055, 48, 32),
       new THREE.ShaderMaterial({
-        uniforms: { glowColor: { value: new THREE.Color(0x2bbfe8) } },
+        uniforms: { glowColor: { value: new THREE.Color(0x10cfc0) } },
         vertexShader:
           'varying vec3 vNormal;' +
           'void main(){ vNormal = normalize(normalMatrix * normal);' +
@@ -242,14 +243,17 @@
       group.add(marker);
     }
 
-    // Framing
+    // Framing: the whole sphere (incl. atmosphere) always stays inside the
+    // canvas with page background around it — a floating ball, never a
+    // rectangle clipped by the canvas edge. Full view fills 55% of the
+    // short side, the zoomed end state 80%.
     var FOV_TAN = Math.tan(camera.fov * 0.5 * Math.PI / 180);
-    function fitDistance(fill) {
+    function distanceForFill(fill) {
       var aspect = renderer.domElement.clientWidth / Math.max(1, renderer.domElement.clientHeight);
-      return (RADIUS * 1.18) / (FOV_TAN * Math.min(1, aspect)) * (fill || 1);
+      return (RADIUS * 1.18) / (FOV_TAN * Math.min(1, aspect) * fill);
     }
-    var fullZ = 3.4;
-    var zoomZ = 2.0;
+    var fullZ = 6.2;
+    var zoomZ = 4.3;
 
     function resize() {
       var w = container.clientWidth, h = container.clientHeight;
@@ -257,9 +261,8 @@
       renderer.setSize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      var f = fitDistance(1);
-      fullZ = f * 1.06;
-      zoomZ = f * 0.56;
+      fullZ = distanceForFill(0.55);
+      zoomZ = distanceForFill(0.80);
       if (zoomAnim) zoomAnim.targetZ = zoomZ;
       else camera.position.z = debug.zoomDone ? zoomZ : fullZ;
       if (reducedMotion) renderer.render(scene, camera);
@@ -352,7 +355,7 @@
     }
 
     new THREE.TextureLoader().load(
-      'assets/earth-blue-marble.jpg',
+      'assets/earth-duotone.jpg',
       function (tex) {
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());

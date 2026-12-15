@@ -2266,7 +2266,7 @@ a {
   pointer-events: none;
   opacity: 0;
   transition: opacity 1.4s ease;
-  background: radial-gradient(closest-side, rgba(8, 253, 216, 0.045), transparent 72%);
+  background: none; /* canvas is fully transparent; sphere floats on the page bg */
 }
 
 #globe-container.globe-on {
@@ -2290,7 +2290,7 @@ a {
     background: none;
   }
   #globe-container.globe-on {
-    opacity: 0.45;
+    opacity: 0.65;
   }
 }
 
