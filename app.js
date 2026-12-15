@@ -229,26 +229,35 @@ function getClientContext() {
   };
 }
 
+// ipapi.co lookup is shared page-wide: the hero globe (globe.js), the contact
+// form and session tracking all reuse one in-flight/cached response instead of
+// double-calling. A failed lookup is NOT cached, so a later caller may retry once.
+var sgGeoPromise = null;
 function fetchIpGeo() {
-  return $.ajax({
-    url: 'https://ipapi.co/json/',
-    dataType: 'json',
-    timeout: 3000
-  }).then(function(d) {
-    return {
-      geo_ip: d.ip || '',
-      geo_city: d.city || '',
-      geo_region: d.region || '',
-      geo_country: d.country_name || '',
-      geo_country_code: d.country_code || '',
-      geo_postal: d.postal || '',
-      geo_isp: d.org || '',
-      geo_latitude: d.latitude || '',
-      geo_longitude: d.longitude || '',
-      geo_timezone: d.timezone || ''
-    };
-  });
+  if (!sgGeoPromise) {
+    sgGeoPromise = $.ajax({
+      url: 'https://ipapi.co/json/',
+      dataType: 'json',
+      timeout: 3000
+    }).then(function(d) {
+      return {
+        geo_ip: d.ip || '',
+        geo_city: d.city || '',
+        geo_region: d.region || '',
+        geo_country: d.country_name || '',
+        geo_country_code: d.country_code || '',
+        geo_postal: d.postal || '',
+        geo_isp: d.org || '',
+        geo_latitude: d.latitude || '',
+        geo_longitude: d.longitude || '',
+        geo_timezone: d.timezone || ''
+      };
+    });
+    sgGeoPromise.then(null, function() { sgGeoPromise = null; });
+  }
+  return sgGeoPromise;
 }
+window.sgFetchGeo = fetchIpGeo;
 
 function submitForm($form, extraData) {
   var $btn = $('#sendtextbtnid');

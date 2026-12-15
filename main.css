@@ -2248,3 +2248,54 @@ a {
     margin-left: 10%;
   }
 }
+
+/* ============================================
+   Hero globe (Three.js Earth, decorative)
+   ============================================ */
+
+/* Desktop: right half of the hero, floating in the particle field.
+   pointer-events none so text/CTAs stay fully interactive. */
+#globe-container {
+  position: absolute;
+  top: 50%;
+  right: 1vw;
+  transform: translateY(-50%);
+  width: min(46vw, 660px);
+  height: min(86vh, 660px);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  background: radial-gradient(closest-side, rgba(8, 253, 216, 0.045), transparent 72%);
+}
+
+#globe-container.globe-on {
+  opacity: 1;
+}
+
+#globe-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Mobile: full-bleed globe centered behind the hero text, dimmed
+   so the headline keeps its contrast. */
+@media (max-width: 768px) {
+  #globe-container {
+    right: 50%;
+    transform: translate(50%, -50%);
+    width: 100vw;
+    height: 100vh;
+    background: none;
+  }
+  #globe-container.globe-on {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #globe-container {
+    transition: none;
+  }
+}
