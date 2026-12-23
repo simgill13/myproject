@@ -273,6 +273,7 @@
     if (Object.hasOwn(controls, target.id)) return action(controls[target.id]);
     if (target.matches('.book')) return action('Book a chat');
     if (target.matches('#model canvas')) return action('Explored 3D model');
+    if (target.dataset.study) return action('Opened case study · ' + target.dataset.study, false);
     if (target.dataset.model) return action('Selected ' + target.dataset.model);
     if (target.dataset.filter) return action('Filtered work · ' + target.dataset.filter);
     if (target.matches('.parts button')) return action('Inspected ' + target.textContent.replace(/^\d+\s*/, ''));

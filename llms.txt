@@ -55,6 +55,15 @@ Contact: simgill89@gmail.com
 
 **Leadership:** Hiring & mentoring, technical strategy, architecture, stakeholder engagement
 
+## Engineering case studies
+
+- [React Native Engineer](https://simgill.io/react-native-engineer/) — Where React Native meets native code
+- [AI Engineer](https://simgill.io/ai-engineer/) — How I test an AI workflow
+- [Autonomous Drones](https://simgill.io/autonomous-drones/) — How my drone holds a hover
+- [Fintech Engineer](https://simgill.io/fintech-engineer/) — Fewer dead ends in account setup
+- [Apple Pay Integration](https://simgill.io/apple-pay-integration/) — When Apple Pay times out
+- [Principal Software Engineer](https://simgill.io/principal-software-engineer/) — What’s worth fixing for the whole team?
+
 ## Projects
 
 ### Autonomous drone

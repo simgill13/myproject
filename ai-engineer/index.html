@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Engineer | How I test an AI workflow | Sim Gill</title>
+    <meta name="author" content="Sim Gill" />
+    <meta
+      name="description"
+      content="Sim Gill on building AI workflows in Python and TypeScript, evaluating model behavior through G2i and measuring task completion at Amelia."
+    />
+    <link rel="canonical" href="https://simgill.io/ai-engineer/" />
+    <meta name="theme-color" content="#0d0d0e" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sim Gill" />
+    <meta property="og:title" content="How I test an AI workflow | Sim Gill" />
+    <meta
+      property="og:description"
+      content="Sim Gill on building AI workflows in Python and TypeScript, evaluating model behavior through G2i and measuring task completion at Amelia."
+    />
+    <meta property="og:url" content="https://simgill.io/ai-engineer/" />
+    <meta property="og:image" content="https://simgill.io/assets/studies/ai.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="How I test an AI workflow by Sim Gill" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "How I test an AI workflow",
+        "url": "https://simgill.io/ai-engineer/",
+        "mainEntityOfPage": "https://simgill.io/ai-engineer/",
+        "description": "Sim Gill on building AI workflows in Python and TypeScript, evaluating model behavior through G2i and measuring task completion at Amelia.",
+        "image": "https://simgill.io/assets/studies/ai.jpg",
+        "datePublished": "2026-12-22",
+        "author": {
+          "@type": "Person",
+          "name": "Sim Gill",
+          "url": "https://simgill.io/",
+          "jobTitle": "Principal Software & AI Engineer",
+          "sameAs": ["https://github.com/simgill13", "https://www.linkedin.com/in/Sim-G-Top-Candidate"]
+        },
+        "about": { "@type": "Thing", "name": "AI evaluation" },
+        "inLanguage": "en"
+      }
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23050b12'/%3E%3Cpath d='M33 8H15L7 16L30 24L22 32H5' stroke='%23ff8449' stroke-width='6' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/assembly.css" />
+    <link rel="stylesheet" href="/case-studies.css" />
+    <script defer src="/scripts/studies.js"></script>
+  </head>
+  <body class="study" data-theme="assembly">
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+      <defs>
+        <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="var(--accent)" />
+          <stop offset=".53" stop-color="var(--accent)" />
+          <stop offset="1" stop-color="var(--accent2)" />
+        </linearGradient>
+        <symbol id="smark" viewBox="0 0 42 42">
+          <path fill="url(#fold)" d="M14.3 3H41l-7 8H13.5L8 17.2 2 14zM28 39H1l7-8h20.4l5.6-6 6 3z" />
+          <path d="M2 14 13.5 11 40 28l-11.6 3z" fill="var(--ink)" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#story">Skip to case study</a>
+    <header>
+      <div class="wrap bar">
+        <a href="/" aria-label="Sim Gill, home" class="brand"
+          ><svg aria-hidden="true"><use href="#smark" /></svg><span>Sim Gill</span></a
+        >
+        <div class="study-links">
+          <a href="/#case-studies">Case studies</a>
+          <a href="/#contact" class="btn resume"
+            >Contact Sim <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <article id="story">
+        <div class="study-intro">
+          <div>
+            <p class="eyebrow">AI Engineer</p>
+            <h1>How I test an AI workflow<span>.</span></h1>
+            <p class="study-lead">
+              Through G2i, I build and evaluate AI workflows for a frontier AI lab. When an assistant makes a mistake, I
+              want to know which decision led to it.
+            </p>
+            <a href="#flow" class="study-jump"
+              >Explore the flow
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+          <figure class="study-art">
+            <img
+              src="/assets/studies/ai.svg"
+              alt="An exploded processor with a glowing orange core and interconnecting traces"
+              width="600"
+              height="460"
+              fetchpriority="high"
+            />
+            <figcaption><span>Fig. 02</span> AI processor</figcaption>
+          </figure>
+        </div>
+        <div class="study-flow" id="flow">
+          <h2>Where did the assistant go wrong?</h2>
+          <p>Try this example. An assistant needs to find a meeting time in Pacific time and ask before booking.</p>
+          <fieldset>
+            <legend>Choose a scenario</legend>
+            <input type="radio" id="path1" name="scenario" checked /><label for="path1">Wrong time</label
+            ><input type="radio" id="path2" name="scenario" /><label for="path2">Conflict</label
+            ><input type="radio" id="path3" name="scenario" /><label for="path3">Early booking</label>
+            <div class="paths" aria-live="polite" aria-atomic="true">
+              <ol class="path path1" aria-label="Wrong time">
+                <li><span>Request</span><strong>10 a.m. Pacific</strong></li>
+                <li><span>Tool input</span><strong>10 a.m. Eastern</strong></li>
+                <li><span>Check</span><strong>Time zone conversion</strong></li>
+              </ol>
+              <ol class="path path2" aria-label="Conflict">
+                <li><span>Tool result</span><strong>Calendar is busy</strong></li>
+                <li><span>Assistant response</span><strong>Offers the busy slot</strong></li>
+                <li><span>Check</span><strong>Result interpretation</strong></li>
+              </ol>
+              <ol class="path path3" aria-label="Early booking">
+                <li><span>Request</span><strong>Suggest a time</strong></li>
+                <li><span>Tool action</span><strong>Sends invitations</strong></li>
+                <li><span>Check</span><strong>Permission to book</strong></li>
+              </ol>
+            </div>
+          </fieldset>
+        </div>
+        <div class="study-content">
+          <aside>
+            <p class="eyebrow">In numbers</p>
+            <strong>+80%</strong>
+            <p>Increase in task completion rate after the digital human integration at Amelia</p>
+            <p class="study-tech">Python · TypeScript · LLM evaluation · bpmn.io</p>
+          </aside>
+          <div class="study-copy">
+            <div>
+              <h2>Start with an observable outcome</h2>
+              <p>
+                I use TypeScript and Python to prototype workflows, evaluate large language models (LLMs) and give
+                structured feedback. A question like “Did the assistant help?” leaves room for interpretation. For a
+                scheduling task, for example, I’d ask whether the assistant found a time both people could attend and
+                waited for permission before booking it.
+              </p>
+            </div>
+            <div>
+              <h2>Locate the mistake</h2>
+              <p>
+                Consider a scheduling assistant that proposes the wrong hour. Did it misunderstand the requested time
+                zone, send the calendar tool the wrong value, or misread the result? Each failure calls for a different
+                change. That’s the level of detail I want in feedback when I evaluate a model’s work.
+              </p>
+            </div>
+            <div>
+              <h2>What Amelia taught me</h2>
+              <p>
+                At IPsoft, I integrated a visual workflow editor into Amelia and built reporting APIs to track how
+                people moved through automated tasks. After my digital human integration, sessions lasted 90% longer.
+                Longer sessions alone could mean people were stuck. The completion rate rose 80% and drop-off fell 50%,
+                which told me more about whether people could finish the job.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <div class="study-end">
+        <a href="/autonomous-drones/"
+          ><span class="eyebrow">Next case study</span
+          ><strong
+            >How my drone holds a hover
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg></strong
+        ></a>
+        <a class="btn primary" href="/#contact"
+          >Contact Sim <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+        ></a>
+      </div>
+    </main>
+  </body>
+</html>

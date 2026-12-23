@@ -1,0 +1,464 @@
+/* The index is part of the existing Work chapter. */
+#case-studies,
+.study #flow,
+.study #story {
+  scroll-margin-top: calc(var(--header) + 30px);
+}
+#case-studies {
+  margin-top: clamp(68px, 7vw, 116px);
+}
+#case-title {
+  font: 620 clamp(1.7rem, 3vw, 2.85rem)/1.1 var(--font);
+  letter-spacing: -0.047em;
+}
+.case-list {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 5%;
+}
+.case-list a {
+  display: grid;
+  grid-template-columns: 19% 1fr auto;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 24px);
+  min-height: 118px;
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+}
+.case-list img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s;
+}
+.case-list small,
+.study-art figcaption,
+.paths li span {
+  display: block;
+  font: 500 0.74rem/1.45 var(--mono);
+  color: var(--accent);
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+.case-list strong {
+  display: block;
+  font: 560 clamp(1.05rem, 1.5vw, 1.47rem)/1.25 var(--font);
+  letter-spacing: -0.032em;
+  margin-top: 5px;
+  text-wrap: balance;
+}
+.case-list a:is(:hover, :focus-visible),
+.study-links a:first-child:hover,
+.study-end a:first-child:hover,
+.study-extras a:hover,
+.study-jump:hover {
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .case-list a:is(:hover, :focus-visible) img {
+    transform: translateY(-3px) scale(1.1);
+  }
+}
+
+/* Standalone stories share the portfolio masthead, palette and type. */
+.study {
+  --max: 1320px;
+  --space: clamp(3.25rem, 5.8vw, 6rem);
+}
+.study .brand span {
+  display: inline;
+}
+.study-links,
+.study-jump,
+.study-end,
+.study-extras,
+.study-extras a {
+  display: flex;
+  align-items: center;
+}
+.study-links {
+  gap: clamp(14px, 3vw, 52px);
+  font-weight: 540;
+}
+.study main {
+  padding-top: var(--header);
+}
+.study article p:not(.eyebrow) {
+  max-width: none;
+  margin: 0;
+}
+.study-intro,
+.study-content {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 4%;
+  padding-block: var(--space);
+}
+.study-intro .eyebrow,
+.study-content .eyebrow {
+  margin: 0 0 20px;
+  max-width: none;
+}
+.study h1,
+.study h2 {
+  font-family: var(--font);
+  font-weight: 625;
+  text-transform: none;
+  white-space: normal;
+  text-wrap: balance;
+  letter-spacing: -0.06em;
+  line-height: 1.045;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.study h1 {
+  font-size: clamp(2.65rem, 4.95vw, 5rem);
+}
+.study h2 {
+  font-size: clamp(1.75rem, 2.85vw, 2.8rem);
+  letter-spacing: -0.045em;
+  line-height: 1.14;
+}
+.study .study-intro p.study-lead {
+  max-width: 48ch;
+  margin: 24px 0 28px;
+  font-size: clamp(1.04rem, 1.36vw, 1.27rem);
+  color: #ccc9c6;
+  text-wrap: pretty;
+}
+.study-jump,
+.study-extras a {
+  width: fit-content;
+  gap: 10px;
+  font-weight: 590;
+  min-height: 44px;
+}
+.study-jump .icon,
+.study-extras .icon,
+.study-end strong .icon {
+  color: var(--accent);
+}
+.study-art {
+  position: relative;
+  margin: 0;
+  isolation: isolate;
+  perspective: 1100px;
+}
+.study-art::before {
+  content: '';
+  position: absolute;
+  inset: -8%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse, #ff75331c 0%, transparent 66%),
+    linear-gradient(#ffffff09 1px, transparent 1px) center/40px 40px,
+    linear-gradient(90deg, #ffffff09 1px, transparent 1px) center/40px 40px;
+  mask-image: radial-gradient(ellipse 55% 56%, black 45%, transparent);
+  pointer-events: none;
+}
+.study-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.34s ease-out;
+}
+.study-art figcaption {
+  color: var(--dim);
+  text-align: center;
+  font-size: 0.69rem;
+}
+.study-art figcaption span {
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+/* Each diagram works with native radio controls, even without JS. */
+.study-flow,
+.study-content,
+.study-end {
+  border-top: 1px solid var(--line);
+}
+.study-flow {
+  padding-block: calc(var(--space) * 0.8);
+}
+.study .study-flow h2 + p {
+  margin: 12px 0 24px;
+}
+.study-flow fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.study-flow legend,
+.study-flow input {
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.study-flow label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0 7px 8px 0;
+  padding: 0 18px;
+  font-weight: 540;
+  font-size: 0.95rem;
+  border-radius: 4px;
+  border: 1px solid #fff4;
+  cursor: pointer;
+}
+.study-flow input:focus-visible + label {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.study-flow label:hover {
+  border-color: var(--accent);
+}
+.study-flow input:checked + label {
+  background: var(--accent);
+  color: var(--deep);
+  border-color: var(--accent);
+}
+.paths .path {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6%;
+}
+#path1:checked ~ .paths .path1,
+#path2:checked ~ .paths .path2,
+#path3:checked ~ .paths .path3 {
+  display: grid;
+}
+.paths li {
+  background: linear-gradient(120deg, #1f1e1e, #161618);
+  border: 1px solid var(--line);
+  position: relative;
+  padding: clamp(18px, 2vw, 32px);
+  border-radius: 5px;
+}
+.paths li strong {
+  display: block;
+  font: 560 clamp(1.12rem, 1.6vw, 1.5rem)/1.2 var(--font);
+  letter-spacing: -0.03em;
+  margin-top: 8px;
+}
+.paths li + li::before,
+.paths li + li::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -21%;
+  width: 21%;
+  height: 1px;
+  background: var(--accent);
+}
+.paths li + li::after {
+  left: -5px;
+  width: 8px;
+  height: 8px;
+  transform: translateY(-50%) rotate(45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paths li {
+    animation: trace 0.36s backwards;
+  }
+  .paths li:nth-child(2) {
+    animation-delay: 0.09s;
+  }
+  .paths li:nth-child(3) {
+    animation-delay: 0.18s;
+  }
+  @keyframes trace {
+    from {
+      opacity: 0.28;
+      transform: translateY(3px);
+    }
+  }
+}
+.study-content {
+  grid-template-columns: 30% 1fr;
+  gap: 10%;
+  align-items: start;
+}
+.study-content aside {
+  position: sticky;
+  top: calc(var(--header) + 36px);
+}
+.study-content aside strong {
+  display: block;
+  font-size: clamp(2.05rem, 3.8vw, 4.2rem);
+  letter-spacing: -0.063em;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.study .study-content p.study-tech {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font: 0.84rem/1.8 var(--mono);
+}
+.study-copy {
+  max-width: 65ch;
+}
+.study-copy > div + div {
+  margin-top: 40px;
+}
+.study-copy h2 {
+  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  margin-bottom: 14px;
+}
+.study .study-copy div p {
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  line-height: 1.75;
+  color: #cfccc7;
+}
+.study-extras {
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+.study-end {
+  justify-content: space-between;
+  padding-block: var(--space);
+  gap: 30px;
+}
+.study-end .eyebrow {
+  margin-bottom: 16px;
+}
+.study-end strong {
+  font-size: clamp(1.5rem, 2.8vw, 2.8rem);
+  line-height: 1.15;
+  font-weight: 570;
+  letter-spacing: -0.05em;
+}
+.study-end strong .icon {
+  display: inline;
+  width: 0.9em;
+  height: 0.9em;
+}
+.study-end .btn {
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .case-list {
+    grid-template-columns: 1fr;
+  }
+  .case-list a {
+    grid-template-columns: min(21%, 110px) 1fr auto;
+  }
+  .study-content {
+    gap: 6%;
+  }
+  .paths li span {
+    font-size: 0.68rem;
+  }
+}
+@media (max-width: 760px) {
+  .study-intro,
+  .study-content {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .study-intro {
+    padding-block: 40px;
+    gap: 16px;
+  }
+  .study h1 {
+    font-size: clamp(2.4rem, 9.5vw, 4rem);
+  }
+  .study-intro .eyebrow {
+    font-size: 0.73rem;
+    letter-spacing: 0.09em;
+    gap: 9px;
+  }
+  .study-art {
+    width: min(95%, 420px);
+    margin-inline: auto;
+  }
+  .study-content aside {
+    position: static;
+  }
+  .study .study-content p.study-tech {
+    padding: 0;
+    border: 0;
+    margin-top: 12px;
+  }
+  .study-end {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .study-flow label {
+    font-size: 0.84rem;
+    padding: 0 10px;
+    margin-right: 5px;
+  }
+  .paths .path {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 14px;
+  }
+  .paths li {
+    padding: 14px 18px;
+  }
+  .paths li strong {
+    margin-top: 3px;
+  }
+  .paths li + li::before {
+    height: 23px;
+    width: 1px;
+    top: -23px;
+    left: 26px;
+  }
+  .paths li + li::after {
+    top: -1px;
+    left: 22.5px;
+  }
+}
+@media (max-width: 560px) {
+  .case-list a {
+    min-height: 96px;
+    padding-block: 16px;
+  }
+  .case-list small {
+    font-size: 0.65rem;
+    letter-spacing: 0.035em;
+  }
+  .case-list .icon {
+    width: 16px;
+  }
+  .study-links {
+    font-size: 0.86rem;
+  }
+  .study .brand {
+    gap: 6px;
+    font-size: 1rem;
+  }
+  .study-links .btn {
+    padding-inline: 10px;
+    gap: 4px;
+    font-size: 0.84rem;
+  }
+  .study-links .icon {
+    width: 14px;
+  }
+  .study .study-intro p.study-lead {
+    margin: 16px 0;
+  }
+}
+@media (max-width: 385px) {
+  .study .brand span {
+    display: none;
+  }
+  .study-flow label {
+    padding-inline: 8px;
+    font-size: 0.79rem;
+  }
+}

@@ -394,3 +394,12 @@ test('handles delayed idle timers when a background tab becomes visible again', 
   assert.match(b.reports[0].message, /5s active of 30m 0s elapsed/);
   assert.match(b.reports[1].message, /6s active of 6s elapsed/);
 });
+
+test('reports the chosen case study without attributing it to the active showcase slide', () => {
+  const b = browser();
+  b.click({ dataset: { study: 'AI evaluation' }, protocol: 'https:', hostname: 'simgill.io' });
+  const r = b.leave();
+  assert.equal(r.action_count, '1');
+  assert.match(r.actions, /Opened case study · AI evaluation/);
+  assert.doesNotMatch(r.actions, /Autonomous drone/);
+});

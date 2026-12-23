@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Apple Pay Integration | When Apple Pay times out | Sim Gill</title>
+    <meta name="author" content="Sim Gill" />
+    <meta
+      name="description"
+      content="How Sim Gill handled Apple Pay timeouts, retries and partial authorizations in Swift at Stockpile, improving payment success by 73%."
+    />
+    <link rel="canonical" href="https://simgill.io/apple-pay-integration/" />
+    <meta name="theme-color" content="#0d0d0e" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sim Gill" />
+    <meta property="og:title" content="When Apple Pay times out | Sim Gill" />
+    <meta
+      property="og:description"
+      content="How Sim Gill handled Apple Pay timeouts, retries and partial authorizations in Swift at Stockpile, improving payment success by 73%."
+    />
+    <meta property="og:url" content="https://simgill.io/apple-pay-integration/" />
+    <meta property="og:image" content="https://simgill.io/assets/studies/wallet.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="When Apple Pay times out by Sim Gill" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "When Apple Pay times out",
+        "url": "https://simgill.io/apple-pay-integration/",
+        "mainEntityOfPage": "https://simgill.io/apple-pay-integration/",
+        "description": "How Sim Gill handled Apple Pay timeouts, retries and partial authorizations in Swift at Stockpile, improving payment success by 73%.",
+        "image": "https://simgill.io/assets/studies/wallet.jpg",
+        "datePublished": "2026-12-22",
+        "author": {
+          "@type": "Person",
+          "name": "Sim Gill",
+          "url": "https://simgill.io/",
+          "jobTitle": "Principal Software & AI Engineer",
+          "sameAs": ["https://github.com/simgill13", "https://www.linkedin.com/in/Sim-G-Top-Candidate"]
+        },
+        "about": { "@type": "Thing", "name": "Apple Pay" },
+        "inLanguage": "en"
+      }
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23050b12'/%3E%3Cpath d='M33 8H15L7 16L30 24L22 32H5' stroke='%23ff8449' stroke-width='6' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/assembly.css" />
+    <link rel="stylesheet" href="/case-studies.css" />
+    <script defer src="/scripts/studies.js"></script>
+  </head>
+  <body class="study" data-theme="assembly">
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+      <defs>
+        <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="var(--accent)" />
+          <stop offset=".53" stop-color="var(--accent)" />
+          <stop offset="1" stop-color="var(--accent2)" />
+        </linearGradient>
+        <symbol id="smark" viewBox="0 0 42 42">
+          <path fill="url(#fold)" d="M14.3 3H41l-7 8H13.5L8 17.2 2 14zM28 39H1l7-8h20.4l5.6-6 6 3z" />
+          <path d="M2 14 13.5 11 40 28l-11.6 3z" fill="var(--ink)" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#story">Skip to case study</a>
+    <header>
+      <div class="wrap bar">
+        <a href="/" aria-label="Sim Gill, home" class="brand"
+          ><svg aria-hidden="true"><use href="#smark" /></svg><span>Sim Gill</span></a
+        >
+        <div class="study-links">
+          <a href="/#case-studies">Case studies</a>
+          <a href="/#contact" class="btn resume"
+            >Contact Sim <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <article id="story">
+        <div class="study-intro">
+          <div>
+            <p class="eyebrow">Apple Pay Integration</p>
+            <h1>When Apple Pay times out<span>.</span></h1>
+            <p class="study-lead">
+              I integrated Apple Pay into Stockpile’s iOS app. The hardest question came after a timeout, when a
+              customer needed to know whether their payment went through.
+            </p>
+            <a href="#flow" class="study-jump"
+              >Explore the flow
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+          <figure class="study-art">
+            <img
+              src="/assets/studies/wallet.svg"
+              alt="A payment card floating over a phone with a contactless symbol"
+              width="600"
+              height="460"
+              fetchpriority="high"
+            />
+            <figcaption><span>Fig. 05</span> Mobile wallet</figcaption>
+          </figure>
+        </div>
+        <div class="study-flow" id="flow">
+          <h2>Did the payment go through?</h2>
+          <p>Choose a response to an example $100 payment and see what the app can safely tell the customer.</p>
+          <fieldset>
+            <legend>Choose a scenario</legend>
+            <input type="radio" id="path1" name="scenario" checked /><label for="path1">Timeout</label
+            ><input type="radio" id="path2" name="scenario" /><label for="path2">Partial</label
+            ><input type="radio" id="path3" name="scenario" /><label for="path3">Approved</label>
+            <div class="paths" aria-live="polite" aria-atomic="true">
+              <ol class="path path1" aria-label="Timeout">
+                <li><span>Response</span><strong>No reply yet</strong></li>
+                <li><span>Payment status</span><strong>Unknown</strong></li>
+                <li><span>Next step</span><strong>Check before retrying</strong></li>
+              </ol>
+              <ol class="path path2" aria-label="Partial">
+                <li><span>Response</span><strong>$60 authorized</strong></li>
+                <li><span>Payment status</span><strong>Partially approved</strong></li>
+                <li><span>Next step</span><strong>Show the $40 balance</strong></li>
+              </ol>
+              <ol class="path path3" aria-label="Approved">
+                <li><span>Response</span><strong>$100 authorized</strong></li>
+                <li><span>Payment status</span><strong>Fully approved</strong></li>
+                <li><span>Next step</span><strong>Confirm authorization</strong></li>
+              </ol>
+            </div>
+          </fieldset>
+        </div>
+        <div class="study-content">
+          <aside>
+            <p class="eyebrow">In numbers</p>
+            <strong>+73%</strong>
+            <p>Improvement in Apple Pay success at Stockpile</p>
+            <p class="study-tech">Swift · iOS · Apple Pay</p>
+          </aside>
+          <div class="study-copy">
+            <div>
+              <h2>A timeout leaves a question</h2>
+              <p>
+                A timeout tells the app that it ran out of time waiting for a response. The payment may still have gone
+                through. Offering another attempt too early could lead someone to submit the same payment twice. I
+                worked on the Swift code that handled timeouts, retries and recovery.
+              </p>
+            </div>
+            <div>
+              <h2>When only part is approved</h2>
+              <p>
+                Partial authorization raised a different question. Imagine a customer requesting $100 and receiving
+                approval for $60. A simple success message would overstate the amount approved, while a failure message
+                would hide the $60 authorization. I handled partial approvals as a distinct path in the iOS payment
+                flow.
+              </p>
+            </div>
+            <div>
+              <h2>Fewer payment support tickets</h2>
+              <p>
+                Apple Pay success improved by 73%, and payment-related support tickets fell by 49%. I look at those
+                figures together. A completed payment still leaves work for the customer if they have to contact support
+                to find out what happened.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <div class="study-end">
+        <a href="/principal-software-engineer/"
+          ><span class="eyebrow">Next case study</span
+          ><strong
+            >What’s worth fixing for the whole team?
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg></strong
+        ></a>
+        <a class="btn primary" href="/#contact"
+          >Contact Sim <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+        ></a>
+      </div>
+    </main>
+  </body>
+</html>

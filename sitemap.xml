@@ -1,7 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Single-page site: all content lives at the canonical root URL.
-     Fragment (#section) URLs are intentionally omitted — crawlers
-     discard fragments, so only canonical URLs belong in a sitemap. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://simgill.io/</loc>
@@ -14,5 +11,29 @@
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://simgill.io/react-native-engineer/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://simgill.io/ai-engineer/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://simgill.io/autonomous-drones/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://simgill.io/fintech-engineer/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://simgill.io/apple-pay-integration/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://simgill.io/principal-software-engineer/</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>

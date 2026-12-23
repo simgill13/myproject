@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Autonomous Drones | How my drone holds a hover | Sim Gill</title>
+    <meta name="author" content="Sim Gill" />
+    <meta
+      name="description"
+      content="Inside Sim Gill’s autonomous F450 quadcopter, from the Raspberry Pi 5 companion computer to the Pixhawk flight controller and four motors."
+    />
+    <link rel="canonical" href="https://simgill.io/autonomous-drones/" />
+    <meta name="theme-color" content="#0d0d0e" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sim Gill" />
+    <meta property="og:title" content="How my drone holds a hover | Sim Gill" />
+    <meta
+      property="og:description"
+      content="Inside Sim Gill’s autonomous F450 quadcopter, from the Raspberry Pi 5 companion computer to the Pixhawk flight controller and four motors."
+    />
+    <meta property="og:url" content="https://simgill.io/autonomous-drones/" />
+    <meta property="og:image" content="https://simgill.io/assets/studies/drone.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="How my drone holds a hover by Sim Gill" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "How my drone holds a hover",
+        "url": "https://simgill.io/autonomous-drones/",
+        "mainEntityOfPage": "https://simgill.io/autonomous-drones/",
+        "description": "Inside Sim Gill’s autonomous F450 quadcopter, from the Raspberry Pi 5 companion computer to the Pixhawk flight controller and four motors.",
+        "image": "https://simgill.io/assets/studies/drone.jpg",
+        "datePublished": "2026-12-22",
+        "author": {
+          "@type": "Person",
+          "name": "Sim Gill",
+          "url": "https://simgill.io/",
+          "jobTitle": "Principal Software & AI Engineer",
+          "sameAs": ["https://github.com/simgill13", "https://www.linkedin.com/in/Sim-G-Top-Candidate"]
+        },
+        "about": { "@type": "Thing", "name": "Autonomous drones" },
+        "inLanguage": "en"
+      }
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23050b12'/%3E%3Cpath d='M33 8H15L7 16L30 24L22 32H5' stroke='%23ff8449' stroke-width='6' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/assembly.css" />
+    <link rel="stylesheet" href="/case-studies.css" />
+    <script defer src="/scripts/studies.js"></script>
+  </head>
+  <body class="study" data-theme="assembly">
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+      <defs>
+        <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="var(--accent)" />
+          <stop offset=".53" stop-color="var(--accent)" />
+          <stop offset="1" stop-color="var(--accent2)" />
+        </linearGradient>
+        <symbol id="smark" viewBox="0 0 42 42">
+          <path fill="url(#fold)" d="M14.3 3H41l-7 8H13.5L8 17.2 2 14zM28 39H1l7-8h20.4l5.6-6 6 3z" />
+          <path d="M2 14 13.5 11 40 28l-11.6 3z" fill="var(--ink)" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#story">Skip to case study</a>
+    <header>
+      <div class="wrap bar">
+        <a href="/" aria-label="Sim Gill, home" class="brand"
+          ><svg aria-hidden="true"><use href="#smark" /></svg><span>Sim Gill</span></a
+        >
+        <div class="study-links">
+          <a href="/#case-studies">Case studies</a>
+          <a href="/#contact" class="btn resume"
+            >Contact Sim <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <article id="story">
+        <div class="study-intro">
+          <div>
+            <p class="eyebrow">Autonomous Drones</p>
+            <h1>How my drone holds a hover<span>.</span></h1>
+            <p class="study-lead">
+              I built an autonomous quadcopter with two computers on board. A Raspberry Pi 5 sets the goal. A Pixhawk
+              keeps the aircraft balanced as conditions change.
+            </p>
+            <a href="/#fly" class="btn primary"
+              >Fly my drone
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
+          </div>
+          <figure class="study-art">
+            <img
+              src="/assets/drone.png"
+              alt="A quadcopter with a forward-facing camera and orange-tipped propellers"
+              width="1440"
+              height="1120"
+              fetchpriority="high"
+            />
+            <figcaption><span>Fig. 03</span> F450 quadcopter</figcaption>
+          </figure>
+        </div>
+        <div class="study-flow" id="flow">
+          <h2>Inside the control loop</h2>
+          <p>Choose a flight condition to trace how a correction reaches the motors.</p>
+          <fieldset>
+            <legend>Choose a scenario</legend>
+            <input type="radio" id="path1" name="scenario" checked /><label for="path1">Hover</label
+            ><input type="radio" id="path2" name="scenario" /><label for="path2">Wind gust</label
+            ><input type="radio" id="path3" name="scenario" /><label for="path3">Recovery</label>
+            <div class="paths" aria-live="polite" aria-atomic="true">
+              <ol class="path path1" aria-label="Hover">
+                <li><span>Flight goal</span><strong>Hold level</strong></li>
+                <li><span>Pixhawk</span><strong>Measure tilt</strong></li>
+                <li><span>Motor commands</span><strong>Balance thrust</strong></li>
+              </ol>
+              <ol class="path path2" aria-label="Wind gust">
+                <li><span>Sensor reading</span><strong>Left side dips</strong></li>
+                <li><span>Pixhawk</span><strong>Request a correction</strong></li>
+                <li><span>Motor commands</span><strong>Lift the low side</strong></li>
+              </ol>
+              <ol class="path path3" aria-label="Recovery">
+                <li><span>Sensor reading</span><strong>Approaching level</strong></li>
+                <li><span>Pixhawk</span><strong>Reduce correction</strong></li>
+                <li><span>Motor commands</span><strong>Rebalance thrust</strong></li>
+              </ol>
+            </div>
+          </fieldset>
+        </div>
+        <div class="study-content">
+          <aside>
+            <p class="eyebrow">In numbers</p>
+            <strong>4 motors</strong>
+            <p>Each motor has its own electronic speed controller on the F450 frame</p>
+            <p class="study-tech">Raspberry Pi 5 · Pixhawk · F450</p>
+          </aside>
+          <div class="study-copy">
+            <div>
+              <h2>The Pi sets the goal</h2>
+              <p>
+                I use a Raspberry Pi 5 as the companion computer. It runs the software that sets a flight goal, such as
+                moving forward. That instruction leaves a lot of work to do. The aircraft has four motors, and the right
+                speed for each one can change while the goal stays the same.
+              </p>
+            </div>
+            <div>
+              <h2>The Pixhawk corrects the tilt</h2>
+              <p>
+                Suppose the quadcopter is hovering when a gust pushes one side down. The Pixhawk flight controller reads
+                its motion sensors and compares the measured tilt with the level position it wants to hold. It adjusts
+                the commands to the four motors so the low side can lift back up.
+              </p>
+            </div>
+            <div>
+              <h2>Checking the correction</h2>
+              <p>
+                Each electronic speed controller adjusts power to a motor. As the propellers change speed, the balance
+                of thrust changes and the airframe responds. The Pixhawk reads its sensors again to check the effect.
+                That last reading becomes the starting point for the next correction.
+              </p>
+            </div>
+            <div class="study-extras">
+              <a href="/assets/Drone-Architecture.png"
+                >View the wiring diagram
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><a href="/?model=drone#home"
+                >Explore the 3D build
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <div class="study-end">
+        <a href="/fintech-engineer/"
+          ><span class="eyebrow">Next case study</span
+          ><strong
+            >Fewer dead ends in account setup
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg></strong
+        ></a>
+        <a class="btn primary" href="/#contact"
+          >Contact Sim <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+        ></a>
+      </div>
+    </main>
+  </body>
+</html>

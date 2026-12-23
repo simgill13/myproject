@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Principal Software Engineer | What’s worth fixing for the whole team? | Sim Gill</title>
+    <meta name="author" content="Sim Gill" />
+    <meta
+      name="description"
+      content="Sim Gill on engineering leadership at Stockpile and IPsoft, from shared mobile libraries and hiring to cutting build time from 37 minutes to six."
+    />
+    <link rel="canonical" href="https://simgill.io/principal-software-engineer/" />
+    <meta name="theme-color" content="#0d0d0e" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sim Gill" />
+    <meta property="og:title" content="What’s worth fixing for the whole team? | Sim Gill" />
+    <meta
+      property="og:description"
+      content="Sim Gill on engineering leadership at Stockpile and IPsoft, from shared mobile libraries and hiring to cutting build time from 37 minutes to six."
+    />
+    <meta property="og:url" content="https://simgill.io/principal-software-engineer/" />
+    <meta property="og:image" content="https://simgill.io/assets/studies/principal.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="What’s worth fixing for the whole team? by Sim Gill" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "What’s worth fixing for the whole team?",
+        "url": "https://simgill.io/principal-software-engineer/",
+        "mainEntityOfPage": "https://simgill.io/principal-software-engineer/",
+        "description": "Sim Gill on engineering leadership at Stockpile and IPsoft, from shared mobile libraries and hiring to cutting build time from 37 minutes to six.",
+        "image": "https://simgill.io/assets/studies/principal.jpg",
+        "datePublished": "2026-12-22",
+        "author": {
+          "@type": "Person",
+          "name": "Sim Gill",
+          "url": "https://simgill.io/",
+          "jobTitle": "Principal Software & AI Engineer",
+          "sameAs": ["https://github.com/simgill13", "https://www.linkedin.com/in/Sim-G-Top-Candidate"]
+        },
+        "about": { "@type": "Thing", "name": "Engineering leadership" },
+        "inLanguage": "en"
+      }
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23050b12'/%3E%3Cpath d='M33 8H15L7 16L30 24L22 32H5' stroke='%23ff8449' stroke-width='6' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/assembly.css" />
+    <link rel="stylesheet" href="/case-studies.css" />
+    <script defer src="/scripts/studies.js"></script>
+  </head>
+  <body class="study" data-theme="assembly">
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+      <defs>
+        <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="var(--accent)" />
+          <stop offset=".53" stop-color="var(--accent)" />
+          <stop offset="1" stop-color="var(--accent2)" />
+        </linearGradient>
+        <symbol id="smark" viewBox="0 0 42 42">
+          <path fill="url(#fold)" d="M14.3 3H41l-7 8H13.5L8 17.2 2 14zM28 39H1l7-8h20.4l5.6-6 6 3z" />
+          <path d="M2 14 13.5 11 40 28l-11.6 3z" fill="var(--ink)" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#story">Skip to case study</a>
+    <header>
+      <div class="wrap bar">
+        <a href="/" aria-label="Sim Gill, home" class="brand"
+          ><svg aria-hidden="true"><use href="#smark" /></svg><span>Sim Gill</span></a
+        >
+        <div class="study-links">
+          <a href="/#case-studies">Case studies</a>
+          <a href="/#contact" class="btn resume"
+            >Contact Sim <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <article id="story">
+        <div class="study-intro">
+          <div>
+            <p class="eyebrow">Principal Software Engineer</p>
+            <h1>What’s worth fixing for the whole team?</h1>
+            <p class="study-lead">
+              As a principal engineer at Stockpile, I led mobile development, mentored engineers and helped plan the
+              roadmap. One recurring decision was when to invest in tools the whole team could use.
+            </p>
+            <a href="#flow" class="study-jump"
+              >Explore the flow
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+          <figure class="study-art">
+            <img
+              src="/assets/studies/principal.svg"
+              alt="A four-tier software architecture connected to five surrounding nodes"
+              width="600"
+              height="460"
+              fetchpriority="high"
+            />
+            <figcaption><span>Fig. 06</span> Shared infrastructure</figcaption>
+          </figure>
+        </div>
+        <div class="study-flow" id="flow">
+          <h2>When is shared work worth it?</h2>
+          <p>Pick a recurring problem to see what I would change and how I would judge the result.</p>
+          <fieldset>
+            <legend>Choose a scenario</legend>
+            <input type="radio" id="path1" name="scenario" checked /><label for="path1">Slow builds</label
+            ><input type="radio" id="path2" name="scenario" /><label for="path2">Repeated code</label
+            ><input type="radio" id="path3" name="scenario" /><label for="path3">Release risks</label>
+            <div class="paths" aria-live="polite" aria-atomic="true">
+              <ol class="path path1" aria-label="Slow builds">
+                <li><span>Cost</span><strong>Waiting for feedback</strong></li>
+                <li><span>Change</span><strong>Upgrade the build</strong></li>
+                <li><span>Measure</span><strong>Minutes per build</strong></li>
+              </ol>
+              <ol class="path path2" aria-label="Repeated code">
+                <li><span>Cost</span><strong>Fixing the same bug</strong></li>
+                <li><span>Change</span><strong>Share a library</strong></li>
+                <li><span>Measure</span><strong>Places to patch</strong></li>
+              </ol>
+              <ol class="path path3" aria-label="Release risks">
+                <li><span>Cost</span><strong>Late surprises</strong></li>
+                <li><span>Change</span><strong>Plan with QA early</strong></li>
+                <li><span>Measure</span><strong>Issues caught early</strong></li>
+              </ol>
+            </div>
+          </fieldset>
+        </div>
+        <div class="study-content">
+          <aside>
+            <p class="eyebrow">In numbers</p>
+            <strong>37 → 6 min</strong>
+            <p>Approximate front-end build time before and after my Webpack upgrade at IPsoft</p>
+            <p class="study-tech">Architecture · Mentoring · Webpack · Mobile platforms</p>
+          </aside>
+          <div class="study-copy">
+            <div>
+              <h2>A 37-minute wait</h2>
+              <p>
+                At IPsoft, a build of the Amelia front end took 37 minutes. I upgraded the build system from Webpack 2
+                to Webpack 4 and brought that down to about six minutes. Each build saved roughly half an hour. That
+                experience shaped how I think about the cost of a delay that every engineer encounters.
+              </p>
+            </div>
+            <div>
+              <h2>Repeated work across teams</h2>
+              <p>
+                At Stockpile, I built internal npm packages, shared libraries and reusable mobile components. I also led
+                hiring and mentored engineers. When a team suggests a shared library, I ask who will use it and who will
+                maintain it when the original engineers move on.
+              </p>
+            </div>
+            <div>
+              <h2>Decisions across disciplines</h2>
+              <p>
+                I worked with product, design, compliance, QA and executive teams to plan the roadmap. A payment retry
+                illustrates why those conversations mattered. Engineering needs to understand the transaction state,
+                design needs to decide what the customer sees, and QA needs a way to reproduce the failure. All three
+                affect the release plan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <div class="study-end">
+        <a href="/react-native-engineer/"
+          ><span class="eyebrow">Next case study</span
+          ><strong
+            >Where React Native meets native code
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg></strong
+        ></a>
+        <a class="btn primary" href="/#contact"
+          >Contact Sim <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+        ></a>
+      </div>
+    </main>
+  </body>
+</html>
