@@ -22,6 +22,10 @@ LinkedIn → Home · Drone · Last viewed Contact form · 56s active of 1m 32s e
 
 The example uses fictional data. The approximate location comes from an IP lookup, which can be missing or inaccurate. It describes the visitor’s network. The referring site describes how the browser reached the portfolio. The San Jose location shown on the site is fixed.
 
+Each visible visit starts a fresh lookup, including visits resumed after the idle timeout or restored from history. The browser asks GeoJS first. If it cannot return a city within 5 seconds, the browser tries Country.is for up to another 5 seconds. Each service contacted sees the visitor’s network IP. Neither request sends credentials or a referring page. The script keeps only the city, region and country in memory for the current visit.
+
+A partial location is useful when a city is missing. If both lookups fail or a visitor leaves too quickly, **approximate_location** reads **Unavailable** and **location_status** explains whether the lookup was still pending, timed out, received an HTTP error or otherwise failed. The page never requests GPS permission or delays an exit report.
+
 ## Tell shared links apart
 
 Some apps and browsers omit the referring site. Use distinct campaign tags wherever you control the link.

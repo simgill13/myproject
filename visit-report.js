@@ -19,7 +19,6 @@
   const compose = byId('composeForm');
   const flight = byId('flight');
   let visit, idleTimer, scrollFrame;
-  let area = 'Unavailable';
   let nextSource = attribution();
 
   function attribution() {
@@ -96,7 +95,8 @@
         ' · ' + duration(s.active) + ' active of ' + duration(end - s.start) + ' elapsed',
       referring_site: s.source.referrer,
       ...(s.source.campaign && { campaign_tags: s.source.campaign }),
-      approximate_location: area,
+      approximate_location: s.area || 'Unavailable',
+      ...(!s.area && { location_status: s.locationStatus }),
       active_time_by_view: views.join(' · '),
       path: s.path.map(step => step ? step.name + ' (' + duration(step.ms) + ')' : '…').join(' → '),
       ...(s.depth !== null && { page_scroll: s.depth + '%' }),
@@ -162,6 +162,7 @@
     const now = Date.now();
     visit = {
       source: nextSource, visitor: visitorType(), start: now, updated: now, input: now,
+      area: '', locationStatus: 'Lookup pending when visit ended',
       view: null, active: 0, path: [], totals: {}, projects: {}, project: null, depth: null,
       actions: [], actionCount: 0, outcome: '', lead: {},
       plays: 0, landings: 0, demos: 0, demoEnds: 0
@@ -169,6 +170,7 @@
     nextSource = { label: 'Resumed visit', referrer: 'Same document' };
     checkIdle();
     syncView();
+    locate(visit);
   }
 
   function activity() {
@@ -372,20 +374,53 @@
     }
   });
 
-  start();
-
-  // The old globe's IP provider is optional. Only the three area labels
-  // belong in the report. A pending request must never delay page exit.
-  async function locate() {
-    try {
-      const response = await fetch('https://ipapi.co/json/', {
-        signal: AbortSignal.timeout(3000),
-        referrerPolicy: 'no-referrer'
-      });
-      if (!response.ok) return;
-      const { city, region, country_name } = await response.json();
-      area = [city, region, country_name].filter(Boolean).join(', ') || area;
-    } catch { /* Missing location is fine. */ }
+  // Keep lookup state on the visit. A page can outlive several visits, and a
+  // response from a previous one must never change the next report.
+  function place(value) {
+    const label = typeof value === 'string' ? value.trim() : '';
+    return /^[\p{L}][\p{L}\p{M} .’'()\-]{0,89}$/u.test(label) &&
+      !/^(unknown|null|undefined|none|unavailable)$/i.test(label) ? label : '';
   }
-  locate();
+
+  async function locate(s) {
+    const failures = [];
+    for (const [name, url] of [
+      ['GeoJS', 'https://get.geojs.io/v1/ip/geo.json'],
+      ['Country.is', 'https://api.country.is/?fields=city,subdivision']
+    ]) {
+      if (s !== visit) return;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      try {
+        const response = await fetch(url, {
+          signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer',
+          cache: 'no-store'
+        });
+        if (!response.ok) {
+          failures.push(name + ' HTTP ' + response.status);
+          continue;
+        }
+        const data = await response.json();
+        const city = place(data?.city);
+        const region = place(data?.region || data?.subdivision);
+        let country = place(data?.country);
+        if (/^[A-Z]{2}$/.test(country) && typeof Intl.DisplayNames === 'function') {
+          country = new Intl.DisplayNames(['en'], { type: 'region' }).of(country) || country;
+        }
+        // Retain a partial result while the backup looks for a city. Never
+        // mix labels from different providers or copy the entire response.
+        const label = [city, region, country].filter(Boolean).join(', ');
+        if (city || !s.area) s.area = label;
+        if (city) return;
+        if (!label) failures.push(name + ' returned no location');
+      } catch {
+        failures.push(name + (controller.signal.aborted ? ' timed out' : ' request failed'));
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    if (!s.area) s.locationStatus = failures.join(' · ');
+  }
+
+  start();
 })();

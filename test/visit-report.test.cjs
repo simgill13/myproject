@@ -9,7 +9,8 @@ const script = new vm.Script(file('visit-report.js'), { filename: 'visit-report.
 
 // Run the actual browser script with a virtual clock. No live FormSubmit or IP requests.
 function browser(options = {}) {
-  let now = 0, timer, frame, changed;
+  let now = 0, frame, changed;
+  const timers = new Map(), lookups = [];
   const reports = [], fallbacks = [], ids = {};
   function element(props) {
     const listeners = {};
@@ -50,7 +51,7 @@ function browser(options = {}) {
     })[selector]
   });
   const window = element({
-    innerHeight: 600, innerWidth: 390, AbortSignal
+    innerHeight: 600, innerWidth: 390, AbortController
   });
   const navigator = {
     userAgent: options.ua || 'Mobile Safari', plugins: [], mimeTypes: [],
@@ -85,19 +86,22 @@ function browser(options = {}) {
     },
     MutationObserver: class { constructor(fn) { changed = fn; } observe(el, cfg) { tracked.set(el, cfg.attributeFilter); } },
     Date: class extends Date { static now() { return now; } },
-    setTimeout(fn) { timer = fn; return 1; }, clearTimeout() { timer = null; },
+    setTimeout(fn, ms) { timers.set(fn, now + ms); return fn; },
+    clearTimeout(fn) { timers.delete(fn); },
     requestAnimationFrame(fn) { frame = fn; return 1; }, cancelAnimationFrame() { frame = null; },
     async fetch(url, request) {
-      if (url === 'https://ipapi.co/json/') {
-        if (!options.geo) return new Promise(() => {});
-        return { ok: true, json: async () => options.geo };
+      if (request.method !== 'POST') {
+        lookups.push({ url, ...request });
+        if (options.lookup) return options.lookup(url, request);
+        if (options.geo) return { ok: true, json: async () => options.geo };
+        return new Promise((_, reject) => request.signal.addEventListener('abort', () => reject(Error('timeout'))));
       }
       fallbacks.push({ url, ...request });
     }
   });
   script.runInContext(window);
   return {
-    document, window, reports, fallbacks, id, panel, scroll,
+    document, window, reports, fallbacks, lookups, id, panel, scroll,
     model(key) { model = key; change(processor, 'aria-pressed'); },
     dialog(key, open = true) { id(key).open = open; change(id(key), 'open'); },
     hide(key, hidden) { id(key).hidden = hidden; change(id(key), 'hidden'); },
@@ -112,7 +116,11 @@ function browser(options = {}) {
     },
     wait(seconds) { now += seconds * 1000; },
     toggle(hidden) { document.hidden = hidden; document.fire('visibilitychange'); },
-    expire() { timer?.(); },
+    expire() {
+      for (const [fn, at] of [...timers]) {
+        if (now >= at && timers.delete(fn)) fn();
+      }
+    },
     leave() { window.fire('pagehide'); return reports.at(-1); }
   };
 }
@@ -241,17 +249,20 @@ test('uses safe campaign fields and coarse geography, including tabs opened in t
   const b = browser({
     hidden: true, referrer: 'https://other.example/path?secret=yes', blocked: true,
     search: '?utm_source=Newsletter&utm_medium=email&utm_campaign=Winter+launch&utm_content=a%0Db&token=private',
-    geo: { ip: 'secret', city: 'San Jose', region: 'California', country_name: 'US' }
+    geo: { ip: 'secret', city: 'San Jose', region: 'California', country: 'United States' }
   });
-  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(b.lookups.length, 0);
   b.wait(60);
   b.toggle(false);
+  await flush();
+  assert.equal(b.lookups.length, 1);
   b.wait(8);
   const r = b.leave();
   assert.equal(r._subject, 'simgill.io · Newsletter · 8s active · Home · Drone 8s');
   assert.equal(r.referring_site, 'other.example');
   assert.equal(r.campaign_tags, 'source = Newsletter · medium = email · campaign = Winter launch');
-  assert.equal(r.approximate_location, 'San Jose, California, US');
+  assert.equal(r.approximate_location, 'San Jose, California, United States');
+  assert.equal(r.location_status, undefined);
   assert.match(r.visit, /Storage unavailable/);
   assert.doesNotMatch(JSON.stringify(r), /secret|private|content/);
 });
@@ -270,6 +281,7 @@ test('does not invent a source or a conversion and does not wait for geolocation
   assert.match(r._subject, /Direct or unknown · 5s active · Contact failed/);
   assert.match(r.actions, /Contact submitted → \+5s Contact failed/);
   assert.equal(r.approximate_location, 'Unavailable');
+  assert.match(r.location_status, /pending/);
 });
 
 test('keeps the resume lead and separates the modal, submit and download request', () => {
@@ -326,7 +338,7 @@ test('ignores bots, local previews and tabs that were never visible', () => {
   for (const option of [{ ua: 'Googlebot' }, { hostname: 'localhost' }, { hidden: true }]) {
     const b = browser(option);
     b.leave();
-    assert.equal(b.reports.length + b.fallbacks.length, 0);
+    assert.equal(b.reports.length + b.fallbacks.length + b.lookups.length, 0);
   }
 });
 
@@ -402,4 +414,91 @@ test('reports the chosen case study without attributing it to the active showcas
   assert.equal(r.action_count, '1');
   assert.match(r.actions, /Opened case study · AI evaluation/);
   assert.doesNotMatch(r.actions, /Autonomous drone/);
+});
+
+const flush = () => new Promise(resolve => setImmediate(resolve));
+const geoResponse = data => ({ ok: true, json: async () => data });
+const geoJS = 'https://get.geojs.io/v1/ip/geo.json';
+const countryIS = 'https://api.country.is/?fields=city,subdivision';
+
+test('uses a second provider on rate limits, blocked requests, invalid JSON or missing city', async () => {
+  for (const primary of [
+    () => ({ ok: false, status: 429 }),
+    () => { throw Error('blocked'); },
+    () => ({ ok: true, json: () => { throw Error('bad JSON'); } }),
+    () => geoResponse({ country: 'Canada', city: 'Unknown' })
+  ]) {
+    const b = browser({ lookup: url => url === geoJS ? primary() :
+      geoResponse({ city: 'Nanaimo', subdivision: 'BC', country: 'CA', ip: 'secret', latitude: 49.166 }) });
+    await flush();
+    assert.deepEqual(b.lookups.map(r => r.url), [geoJS, countryIS]);
+    for (const req of b.lookups) {
+      assert.equal(req.referrerPolicy, 'no-referrer');
+      assert.equal(req.credentials, 'omit');
+    }
+    const r = b.leave();
+    assert.equal(r.approximate_location, 'Nanaimo, BC, Canada');
+    assert.equal(r.location_status, undefined);
+    assert.doesNotMatch(JSON.stringify(r), /secret|49\.166/);
+    assert.equal(b.reports.length, 1);
+  }
+});
+
+test('times out stalled requests independently and preserves the report and idle timer', async () => {
+  const b = browser();
+  for (let i = 0; i < 2; i++) {
+    assert.equal(b.lookups.length, i + 1);
+    b.wait(5);
+    b.expire();
+    await flush();
+    assert.equal(b.lookups[i].signal.aborted, true);
+  }
+  b.wait(1790);
+  b.expire();
+  assert.equal(b.reports.length, 1);
+  assert.equal(b.reports[0].approximate_location, 'Unavailable');
+  assert.equal(b.reports[0].location_status, 'GeoJS timed out · Country.is timed out');
+});
+
+test('the same document can recover from failed lookups after idle and refresh on history return', async () => {
+  const results = [{ ok: false, status: 429 }, { ok: false, status: 503 },
+    geoResponse({ city: 'Montréal', region: 'Québec', country: 'Canada' }),
+    geoResponse({ city: 'San Jose', region: 'California', country: 'United States' })];
+  const b = browser({ lookup: () => results.shift() });
+  await flush();
+  b.wait(1800);
+  b.expire();
+  assert.equal(b.reports[0].location_status, 'GeoJS HTTP 429 · Country.is HTTP 503');
+  b.document.fire('pointerdown');
+  await flush();
+  const resumed = b.leave();
+  assert.match(resumed.message, /^Resumed visit/);
+  assert.equal(resumed.approximate_location, 'Montréal, Québec, Canada');
+  b.window.fire('pageshow', { persisted: true });
+  await flush();
+  assert.equal(b.leave().approximate_location, 'San Jose, California, United States');
+  assert.equal(b.lookups.length, 4);
+});
+
+test('keeps partial geography if the second lookup fails and never copies raw or invalid fields', async () => {
+  const b = browser({ lookup: url => url === geoJS ?
+    geoResponse({ country: 'Canada', city: '<invalid>', region: {}, ip: 'secret' }) :
+    { ok: false, status: 500 } });
+  await flush();
+  const r = b.leave();
+  assert.equal(r.approximate_location, 'Canada');
+  assert.doesNotMatch(JSON.stringify(r), /secret|invalid|object Object/);
+});
+
+test('a late result from a prior visit cannot overwrite a new one', async () => {
+  let resolveFirst;
+  const b = browser({ lookup: () => resolveFirst ? geoResponse({ city: 'Victoria' }) :
+    new Promise(resolve => { resolveFirst = resolve; }) });
+  b.leave();
+  b.window.fire('pageshow', { persisted: true });
+  await flush();
+  resolveFirst(geoResponse({ city: 'Vancouver' }));
+  await flush();
+  assert.equal(b.leave().approximate_location, 'Victoria');
+  assert.equal(b.reports.length, 2);
 });
