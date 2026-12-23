@@ -6,19 +6,21 @@ The subject shows the source, estimated active time and the latest form result. 
 
 **simgill.io · LinkedIn · 56s active · Contact sent**
 
-LinkedIn → Home · Last viewed Contact · 56s active of 1m 32s elapsed
+LinkedIn → Home · Drone · Last viewed Contact form · 56s active of 1m 32s elapsed
 
 | Field | Example |
 | --- | --- |
 | Referring site | linkedin.com |
 | Approximate location | San Jose, California, United States |
-| Active time by view | Work 32s · Contact 16s · Home 8s |
-| Path | Home (8s) → Work (32s) → Contact (16s) |
-| Projects in view | Stockpile 19s · G2i 9s |
-| Work scroll | 38% |
-| Actions | +35s Work · Clicked Stockpile / stockpile.com → +90s Contact · Contact submitted → +91s Contact sent |
+| Active time by view | Flying 22s · Work 10s · Home · Drone 8s · Contact form 8s · Contact 4s · Flight briefing 2s · Flight results 2s |
+| Path | Home · Drone (8s) → Flight briefing (2s) → Flying (22s) → Flight results (2s) → Work (10s) → Contact (4s) → Contact form (8s) |
+| Projects in view | Stockpile 7s |
+| Page scroll | 100% |
+| Flights | 1 started · 1 landed |
+| Sound demos | 0 started · 0 completed |
+| Actions (excerpt) | +8s Home · Drone · Opened flight → +10s Started Cruise → +32s Landed Cruise → … → +90s Contact form · Contact submitted → +91s Contact sent |
 
-The example uses fictional data. The location comes from the globe's shared IP lookup and can be missing or inaccurate. It describes the network, while the referring site describes how the browser reached the portfolio.
+The example uses fictional data. The approximate location comes from an IP lookup, which can be missing or inaccurate. It describes the visitor’s network. The referring site describes how the browser reached the portfolio. The San Jose location shown on the site is fixed.
 
 ## Tell shared links apart
 
@@ -35,9 +37,11 @@ The source tag takes precedence over the referring host. Both remain visible whe
 ## How to read a visit
 
 - **Elapsed time** starts when the page first becomes visible and includes time away. Action timestamps use elapsed time.
-- **Active time** counts visible views for up to 60 seconds after arrival, returning to the tab or interacting. Hidden tabs and the navigation loading screen pause the clock. A visitor reading without input for longer than a minute can be undercounted.
+- **Active time** counts visible views for up to 60 seconds after arrival, returning to the tab or interacting. Hidden tabs pause the clock. The largest visible section or open dialog receives the time. A visitor reading without input for longer than a minute can be undercounted.
 - **Path** shows each view in order, including revisits and modal forms. The ranked totals combine revisits. Long paths and action lists keep the first entry and recent history with an ellipsis for omitted events. Rounding can make individual times differ slightly from the total.
-- **Projects** appear after two cumulative active seconds with at least half the card or half the available height visible, whichever is smaller. Several cards can qualify at once. Visibility cannot prove someone read a card. Scroll percentage uses the Work panel's own scroll range.
+- **Projects** appear after two cumulative active seconds in the selected showcase or its details dialog. For the showcase, at least half its height or half the usable viewport height must be visible, whichever is smaller. Visibility alone cannot establish that someone read the content.
+- **Page scroll** tracks the furthest position reached across the whole page.
+- **Flights** count launches and landings in Cruise and Sprint. Replays count as new launches. The sound demo has separate start and completion counts. Briefing, pause and result screens are separate views.
 - **Actions** distinguish link clicks, submissions, errors and accepted requests. A résumé download start means the browser was asked to download the PDF. A successful chat request does not confirm a booked meeting.
 
 ## Delivery and data
@@ -50,4 +54,4 @@ A local flag distinguishes returning browsers when storage is available. The rep
 
 ## Offline checks
 
-Run `node --test test/visit-report.test.cjs` from the repository root. The suite runs the browser script with simulated time, visibility, scrolling and network transport. It sends no email.
+Run `node --test test/*.test.cjs` from the repository root. The suite runs the browser script with simulated time, visibility, scrolling and network transport. It sends no email.

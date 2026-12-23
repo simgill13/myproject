@@ -9,14 +9,15 @@
   const VISIT_TIMEOUT = 30 * 60 * 1000;
   const byId = id => document.getElementById(id);
   const panels = ['Home', 'About', 'Skills', 'Work', 'Contact'].map(name => ({
-    name, element: byId(name.toLowerCase() + 'section')
+    name, element: byId(name.toLowerCase())
   }));
-  const work = byId('worksectionprojectsdiv');
-  const cards = Array.from(work.querySelectorAll('.projectholder'));
-  const slide = document.querySelector('.slide-in');
-  const nav = document.querySelector('.nav');
-  const resume = byId('resumeModal');
-  const chat = byId('bookChatModal');
+  const header = document.querySelector('header');
+  const processor = document.querySelector('[data-model="processor"]');
+  const project = byId('projectInfo');
+  const showcase = document.querySelector('#work .showcase');
+  const details = byId('case');
+  const compose = byId('composeForm');
+  const flight = byId('flight');
   let visit, idleTimer, scrollFrame;
   let area = 'Unavailable';
   let nextSource = attribution();
@@ -98,16 +99,21 @@
       approximate_location: area,
       active_time_by_view: views.join(' · '),
       path: s.path.map(step => step ? step.name + ' (' + duration(step.ms) + ')' : '…').join(' → '),
-      ...(s.totals.Work !== undefined && {
-        projects_in_view: projects.join(' · ') || 'No project in view for 2s',
-        work_scroll: s.depth === null ? 'No scroll range' : s.depth + '%'
+      ...(s.depth !== null && { page_scroll: s.depth + '%' }),
+      ...((s.totals.Work !== undefined || Object.keys(s.projects).length) && {
+        projects_in_view: projects.join(' · ') || 'No project in view for 2s'
       }),
+      ...((s.plays || s.demos) && {
+        flights: s.plays + ' started · ' + s.landings + ' landed',
+        sound_demos: s.demos + ' started · ' + s.demoEnds + ' completed'
+      }),
+      action_count: s.actionCount,
       actions: s.actions.map(action => action || '…').join(' → ') || 'None recorded',
       ...s.lead,
       visit: s.visitor + ' · ' + new Date(s.start).toISOString() + ' · ' + reason,
       viewport: window.innerWidth + ' × ' + window.innerHeight
     };
-    const url = byId('contactForm').action;
+    const url = compose.action;
     const body = new URLSearchParams(fields);
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(url, body)) return;
@@ -126,7 +132,8 @@
       s.active += ms;
       s.view.ms += ms;
       s.totals[s.view.name] += ms;
-      for (const name of s.inView) s.projects[name] = (s.projects[name] || 0) + ms;
+      const name = s.project;
+      if (name) s.projects[name] = (s.projects[name] || 0) + ms;
     }
     s.updated = now;
   }
@@ -155,8 +162,9 @@
     const now = Date.now();
     visit = {
       source: nextSource, visitor: visitorType(), start: now, updated: now, input: now,
-      view: null, active: 0, path: [], totals: {}, projects: {}, inView: [], depth: null,
-      actions: [], outcome: '', lead: {}
+      view: null, active: 0, path: [], totals: {}, projects: {}, project: null, depth: null,
+      actions: [], actionCount: 0, outcome: '', lead: {},
+      plays: 0, landings: 0, demos: 0, demoEnds: 0
     };
     nextSource = { label: 'Resumed visit', referrer: 'Same document' };
     checkIdle();
@@ -172,67 +180,128 @@
     visit.input = now;
   }
 
-  function projectName(card) {
-    return card.querySelector('.workstext').textContent.trim();
-  }
+  // The visible dialog owns all dwell time, even when the page behind it scrolls.
+  // The flight controller updates these controls for keyboard, touch and auto play.
+  function foreground() {
+    if (flight.open) {
+      if (!byId('briefing').hidden) return 'Flight briefing';
+      if (!byId('endDemo').hidden) return 'Sound demo';
+      if (!byId('flightBreak').hidden) return 'Flight paused';
+      if (!byId('flightResult').hidden) return 'Flight results';
+      return 'Flying';
+    }
+    if (byId('resumeModal').open) return 'Resume form';
+    if (byId('draft').open) return compose.dataset.chat === 'true' ? 'Chat form' : 'Contact form';
+    if (details.open) {
+      visit.project = details.dataset.project;
+      return 'Details · ' + visit.project;
+    }
 
-  function measureWork() {
-    scrollFrame = null;
-    if (visit?.view?.name !== 'Work') return;
-    settle(Date.now());
-    const range = work.scrollHeight - work.clientHeight;
+    const page = document.scrollingElement;
+    const range = page.scrollHeight - page.clientHeight;
     if (range > 0) {
-      const percent = Math.round(100 * work.scrollTop / range);
+      const percent = Math.round(100 * page.scrollTop / range);
       visit.depth = Math.min(100, Math.max(visit.depth || 0, percent));
     }
-    const bounds = work.getBoundingClientRect();
-    const menu = nav.getBoundingClientRect();
-    const top = Math.max(0, bounds.top, menu.width > menu.height ? menu.bottom : 0);
-    const bottom = Math.min(window.innerHeight, bounds.bottom);
-    visit.inView = cards.filter(card => {
-      const rect = card.getBoundingClientRect();
-      const overlap = Math.min(rect.bottom, bottom) - Math.max(rect.top, top);
-      // On a phone a single card can be taller than the entire viewport.
-      return overlap > 0 && overlap >= Math.min(rect.height, bottom - top) / 2;
-    }).map(projectName);
+
+    // Pick the section occupying most of the usable viewport. A tall phone
+    // layout can show the Work heading well before its selected project.
+    const top = Math.max(0, header.getBoundingClientRect().bottom);
+    const bottom = window.innerHeight;
+    const overlap = rect => Math.min(rect.bottom, bottom) - Math.max(rect.top, top);
+    let name, largest = 0;
+    for (const panel of panels) {
+      const visible = overlap(panel.element.getBoundingClientRect());
+      if (visible > largest) {
+        largest = visible;
+        name = panel.name;
+      }
+    }
+    if (name === 'Home') {
+      if (!byId('build').hidden) return 'Drone build';
+      return processor.getAttribute('aria-pressed') === 'true' ? 'Home · Processor' : 'Home · Drone';
+    }
+    if (name === 'Work') {
+      const rect = showcase.getBoundingClientRect();
+      if (rect.height > 0 && overlap(rect) >= Math.min(rect.height, bottom - top) / 2) {
+        visit.project = project.dataset.project;
+      }
+    }
+    return name;
   }
 
   function syncView() {
     if (!visit) return;
     settle(Date.now());
     visit.view = null;
-    visit.inView = [];
-    if (document.hidden || slide.classList.contains('show')) return;
-
-    let name = panels.find(panel => !panel.element.classList.contains('hidden'))?.name;
-    if (resume.classList.contains('active')) name = 'Resume form';
-    if (chat.classList.contains('active')) name = 'Chat form';
+    visit.project = null;
+    if (document.hidden) return;
+    const name = foreground();
     if (!name) return;
     if (visit.path.at(-1)?.name !== name) {
       append(visit.path, { name, ms: 0 });
       visit.totals[name] ??= 0;
+      if (details.open) action('Opened details · ' + visit.project, false);
     }
     visit.view = visit.path.at(-1);
-    if (name === 'Work') measureWork();
+  }
+
+  function queueView() {
+    if (!visit || scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = null;
+      syncView();
+    });
   }
 
   function action(label, includeView = true) {
     if (!visit) return;
+    visit.actionCount++;
     const context = includeView && visit.view ? visit.view.name + ' · ' : '';
     append(visit.actions, '+' + duration(Date.now() - visit.start) + ' ' + context + label);
   }
 
+  const controls = {
+    fly: 'Opened flight', flyAlt: 'Opened flight', seeBuild: 'Explore build after flight',
+    teardown: 'Explore drone build', gust: 'Tried gust', diagram: 'Requested diagram',
+    allProjects: 'View my work', copy: 'Copy email', compose: 'Write a message'
+  };
   function click(event) {
-    if (event.target.closest('a[download]')) return;
+    const target = event.target.closest('button, a[href], #model canvas');
+    if (!target || (target.hasAttribute('download') && target.id !== 'diagram')) return;
     activity();
-    const link = event.target.closest('a[href]');
-    if (link) {
-      const card = link.closest('.projectholder');
-      const destination = link.protocol === 'mailto:' ? 'Email' : link.hostname.replace(/^www\./, '');
-      if (destination) action('Clicked ' + (card ? projectName(card) + ' / ' : '') + destination);
+    if (Object.hasOwn(controls, target.id)) return action(controls[target.id]);
+    if (target.matches('.book')) return action('Book a chat');
+    if (target.matches('#model canvas')) return action('Explored 3D model');
+    if (target.dataset.model) return action('Selected ' + target.dataset.model);
+    if (target.dataset.filter) return action('Filtered work · ' + target.dataset.filter);
+    if (target.matches('.parts button')) return action('Inspected ' + target.textContent.replace(/^\d+\s*/, ''));
+    if (target.matches('#skillList button, .stack button')) {
+      return action(target.getAttribute('aria-label') || 'Explore ' + target.textContent.trim());
     }
-    if (event.target.closest('#btnanimation')) action('Contact me');
+    if (target.protocol === 'mailto:') return action('Clicked Email');
+    if (/^https?:$/.test(target.protocol) && target.hostname !== location.hostname) {
+      action('Clicked ' + target.hostname.replace(/^www\./, ''));
+    }
   }
+
+  // Count actual launches (including keyboard starts and retries), never
+  // a mere visit to the briefing. Automated sound demos are a separate total.
+  document.addEventListener('sg:flight', event => {
+    if (!visit || !flight.open) return;
+    const { phase, demo, fast } = event.detail;
+    if (phase !== 'start' && phase !== 'finish') return;
+    const start = phase === 'start';
+    if (demo) {
+      if (start) visit.demos++;
+      else visit.demoEnds++;
+      action(start ? 'Started sound demo' : 'Completed sound demo', false);
+    } else {
+      if (start) visit.plays++;
+      else visit.landings++;
+      action((start ? 'Started ' : 'Landed ') + (fast ? 'Sprint' : 'Cruise'), false);
+    }
+  });
 
   document.addEventListener('click', click, true);
   document.addEventListener('auxclick', event => { if (event.button === 1) click(event); }, true);
@@ -245,8 +314,8 @@
       visit.lead = { resume_name: text('resumeName'), resume_company: text('resumeCompany') };
       if (text('resumeEmail')) visit.lead.resume_email = text('resumeEmail');
     }
-    const forms = { resumeForm: 'Resume', contactForm: 'Contact', bookChatForm: 'Chat' };
-    if (forms[event.target.id]) action(forms[event.target.id] + ' submitted');
+    if (event.target === byId('resumeForm')) action('Resume submitted');
+    if (event.target === compose) action(compose.dataset.chat === 'true' ? 'Chat submitted' : 'Contact submitted');
   }, true);
   document.addEventListener('sg:outcome', event => {
     if (!visit) return;
@@ -255,11 +324,28 @@
     visit.outcome = event.detail;
   });
 
-  // The panels change via CSS, including the Contact shortcut and modal overlays.
-  const observer = new MutationObserver(syncView);
-  for (const element of [slide, resume, chat, ...panels.map(panel => panel.element)]) {
-    observer.observe(element, { attributeFilter: ['class'] });
+  // Observe the rendered selection instead of inferring it from a click.
+  // This includes swipes, arrow keys and changes that reuse the same dialog.
+  const observer = new MutationObserver(records => {
+    syncView();
+    if (!visit || document.hidden) return;
+    if (visit.view?.name === 'Work' && records.some(r => r.target === project)) {
+      action('Selected ' + project.dataset.project);
+    }
+    if (records.some(r => r.target.closest('#jobs'))) {
+      const job = document.querySelector('#jobs button[aria-pressed="true"] span');
+      if (job) action('Selected ' + job.textContent.trim());
+    }
+  });
+  for (const dialog of [byId('draft'), byId('resumeModal'), details, flight]) {
+    observer.observe(dialog, { attributeFilter: ['open'] });
   }
+  for (const id of ['build', 'briefing', 'flightBreak', 'flightResult', 'endDemo']) {
+    observer.observe(byId(id), { attributeFilter: ['hidden'] });
+  }
+  observer.observe(processor, { attributeFilter: ['aria-pressed'] });
+  observer.observe(project, { attributeFilter: ['data-project'] });
+  observer.observe(byId('jobs'), { subtree: true, attributeFilter: ['aria-pressed'] });
   for (const type of ['keydown', 'pointerdown', 'touchstart']) {
     document.addEventListener(type, activity, { passive: true, capture: true });
   }
@@ -268,12 +354,10 @@
   }, { passive: true });
   document.addEventListener('scroll', () => {
     activity();
-    if (visit?.view?.name === 'Work' && !scrollFrame) scrollFrame = requestAnimationFrame(measureWork);
+    queueView();
   }, { passive: true, capture: true });
-  work.addEventListener('transitionend', event => {
-    if (event.propertyName === 'opacity') measureWork();
-  });
-  window.addEventListener('resize', measureWork);
+  window.addEventListener('resize', queueView);
+  window.addEventListener('load', queueView);
 
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) activity();
@@ -289,8 +373,18 @@
 
   start();
 
-  // Warm the same optional lookup used by the globe. Never await it on exit.
-  window.sgFetchGeo?.().then(geo => {
-    area = [geo.geo_city, geo.geo_region, geo.geo_country].filter(Boolean).join(', ') || area;
-  }, () => {});
+  // The old globe's IP provider is optional. Only the three area labels
+  // belong in the report. A pending request must never delay page exit.
+  async function locate() {
+    try {
+      const response = await fetch('https://ipapi.co/json/', {
+        signal: AbortSignal.timeout(3000),
+        referrerPolicy: 'no-referrer'
+      });
+      if (!response.ok) return;
+      const { city, region, country_name } = await response.json();
+      area = [city, region, country_name].filter(Boolean).join(', ') || area;
+    } catch { /* Missing location is fine. */ }
+  }
+  locate();
 })();

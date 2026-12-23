@@ -57,6 +57,10 @@ Contact: simgill89@gmail.com
 
 ## Projects
 
+### Autonomous drone
+https://simgill.io/#home
+I built an F450 quadcopter with a Pixhawk flight controller and a Raspberry Pi 5 companion computer. The portfolio has an interactive hardware walkthrough and a simulated flight course at https://simgill.io/#fly.
+
 ### Hire a Human
 https://hireahuman.ca
 Platform connecting AI agents with real people for physical-world tasks. Enables agents to search for humans by location, send task requests, and follow progress via API. Supports local errands, on-site verification, deliveries, research, and motion capture. Starting in Nanaimo, BC.
@@ -68,7 +72,7 @@ Mobile investment platform. Led React Native development, shipped payment integr
 Tech: React Native, TypeScript, Swift, Kotlin, Node, Express, AWS
 
 ### Virtual Vacay
-https://virtualvacation1.herokuapp.com
+https://github.com/simgill13/breaze
 Travel and listen to sounds from around the world. Uses YouTube and SoundCloud APIs for relaxing exploration experience.
 Tech: React Router, Redux, React.js, JavaScript, jQuery, Node.js, MongoDB
 

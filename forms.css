@@ -1,0 +1,67 @@
+.sg-form:not([open]) {
+  display: none;
+}
+.sg-form {
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+}
+.sg-form fieldset {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+.sg-form .form-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: 14px;
+}
+.sg-form label span {
+  color: var(--dim);
+  font-size: 0.87rem;
+}
+.sg-form .btn {
+  width: 100%;
+}
+.sg-form .btn:disabled {
+  cursor: wait;
+  opacity: 0.74;
+  transform: none;
+}
+.sg-form .primary:focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: -6px;
+}
+.sg-form .form-status:not(:empty) {
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.sg-form .form-status.error {
+  color: #ffb896;
+  margin-bottom: 4px;
+}
+.sg-form .note {
+  margin: 0 0 18px;
+}
+.sg-form .note a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 500px) {
+  .sg-form .form-pair {
+    display: block;
+  }
+  .sg-form h3 {
+    margin-bottom: 18px;
+  }
+  .sg-form label {
+    margin-bottom: 10px;
+  }
+  .sg-form input,
+  .sg-form textarea {
+    margin-top: 4px;
+    padding: 9px 11px;
+  }
+}
