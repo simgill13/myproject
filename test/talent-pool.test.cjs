@@ -64,11 +64,16 @@ function page(session = new Map()) {
     constructor(fn) { sync = fn; }
     observe() {}
   }
-  script.runInNewContext({ document, window, navigator, sessionStorage, MutationObserver });
+  let setReading;
+  class IntersectionObserver {
+    constructor(fn) { setReading = (isIntersecting) => fn([{ isIntersecting }]); }
+    observe(node) { assert.equal(node, nodes['case-studies']); }
+  }
+  script.runInNewContext({ document, window, navigator, sessionStorage, MutationObserver, IntersectionObserver });
   const scroll = (y) => { window.scrollY = y; window.fire('scroll'); };
   const choose = (name) => { choices[name].click(); return nodes.talentActions.children; };
   const escape = () => document.fire('keydown', { key: 'Escape', preventDefault() {}, stopPropagation() {} });
-  return { panel, nodes, choices, document, navigator, copied, choose, scroll, escape, sync };
+  return { panel, nodes, choices, document, navigator, copied, choose, scroll, escape, sync, setReading };
 }
 
 test('opens on scroll without stealing focus, remembers dismissal and reopens from Contact', () => {
@@ -143,4 +148,27 @@ test('blocked storage and clipboard allow manual copying and in-page dismissal',
   p.scroll(0);
   p.scroll(600);
   assert(p.panel.hidden);
+});
+
+test('keeps the case-study list clear without interrupting a recruiter', () => {
+  const p = page();
+  p.setReading(true);
+  p.scroll(3100);
+  assert(p.panel.hidden);
+  p.setReading(false);
+  assert(!p.panel.hidden);
+  p.setReading(true);
+  assert(p.panel.hidden);
+  p.nodes.talentOpen.click();
+  assert(!p.panel.hidden);
+
+  const q = page();
+  q.scroll(600);
+  q.choose('greenhouse');
+  q.setReading(true);
+  assert(!q.panel.hidden);
+  assert(!q.nodes.talentDetails.hidden);
+  q.nodes.talentDismiss.click();
+  q.setReading(false);
+  assert(q.panel.hidden);
 });

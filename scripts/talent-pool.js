@@ -181,8 +181,11 @@
     if (focus) (lastChoice || choices[0]).focus({ preventScroll: true });
   }
   const busy = () => menu.getAttribute('aria-expanded') === 'true' || !!document.querySelector('dialog[open]');
+  let readingStudies = false;
   function sync() {
-    const show = wanted && !busy();
+    // Yield only the automatic prompt. Never interrupt an import or hide a focused control.
+    const autoPrompt = returnTo !== open && details.hidden && !box.contains(document.activeElement);
+    const show = wanted && !busy() && !(readingStudies && autoPrompt);
     if (box.hidden !== !show) box.hidden = !show;
     open.setAttribute('aria-expanded', String(show));
   }
@@ -217,6 +220,13 @@
     prev = y;
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  const studies = get('case-studies');
+  if (studies && typeof IntersectionObserver !== 'undefined') {
+    new IntersectionObserver(([entry]) => {
+      readingStudies = entry.isIntersecting;
+      sync();
+    }).observe(studies);
+  }
   const overlays = new MutationObserver(sync);
   overlays.observe(menu, { attributes: true, attributeFilter: ['aria-expanded'] });
   document
