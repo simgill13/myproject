@@ -1,0 +1,309 @@
+/* The panel sits below the fixed nav and leaves the rest of the page usable. */
+#talentPanel {
+  --tp-inset: max(16px, min(4vw, 54px), env(safe-area-inset-right, 0px));
+  --tp-top: calc(var(--header) + 16px);
+  position: fixed;
+  z-index: 19;
+  top: var(--tp-top);
+  right: var(--tp-inset);
+  width: min(386px, calc(100vw - 2 * var(--tp-inset)));
+  max-height: calc(100vh - var(--tp-top) - 14px);
+  max-height: calc(100dvh - var(--tp-top) - max(14px, env(safe-area-inset-bottom, 0px)));
+  overflow: auto;
+  padding: 21px;
+  color: var(--ink);
+  border: 1px solid #ffffff31;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 0 0, #fe7d3414, transparent 53%), linear-gradient(140deg, #222225, #141416 85%);
+  box-shadow:
+    0 24px 66px #0009,
+    0 2px 10px #0004,
+    inset 0 1px 0 #ffffff0a;
+  text-align: left;
+  font: 400 0.94rem/1.46 var(--font);
+}
+#talentPanel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 22px;
+  width: 38px;
+  height: 2px;
+  background: var(--accent);
+}
+#talentPanel h3 {
+  font: 650 1.13rem/1.3 var(--font);
+  letter-spacing: -0.036em;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+#talentPanel .icon,
+#talentOpen .icon {
+  width: 18px;
+  height: 18px;
+}
+#talentPanel h3 .icon {
+  color: var(--accent);
+  height: 21px;
+  width: 21px;
+}
+#talentHeading {
+  padding-right: 23px;
+}
+#talentPanel p {
+  font: 400 0.90625rem/1.49 var(--font);
+  letter-spacing: -0.007em;
+  color: #c5c3c1;
+  margin: 7px 0 16px;
+}
+#talentPanel p b {
+  font-weight: 580;
+  color: var(--ink);
+}
+#talentPanel :focus-visible,
+#talentOpen:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+#talentPanel button,
+#talentPanel a,
+#talentOpen {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition:
+    background 0.16s,
+    border-color 0.16s,
+    color 0.16s;
+}
+#talentPanel .tp-x {
+  height: 40px;
+  width: 40px;
+  justify-content: center;
+  position: absolute;
+  top: 12px;
+  right: 9px;
+  color: #bcbab9;
+  border-radius: 6px;
+}
+#talentPanel .tp-x:hover {
+  color: white;
+  background: #ffffff12;
+}
+.tp-grid,
+.tp-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+#talentPanel [data-pick='greenhouse'] {
+  --tp-glyph: #8ed8a0;
+}
+#talentPanel [data-pick='ashby'] {
+  --tp-glyph: #b8adff;
+}
+#talentPanel [data-pick='lever'] {
+  --tp-glyph: #6dd4d5;
+}
+#talentPanel [data-pick='other'] {
+  --tp-glyph: var(--accent);
+}
+#talentPanel .tp-grid .icon,
+#talentPanel #talentDetailTitle .icon {
+  color: var(--tp-glyph);
+}
+#talentPanel .tp-grid button,
+#talentPanel .tp-actions > * {
+  min-width: 0;
+  min-height: 46px;
+  padding: 9px 12px;
+  border: 1px solid #ffffff25;
+  border-radius: 6px;
+  font-size: 0.895rem;
+  line-height: 1.22;
+  font-weight: 550;
+  letter-spacing: -0.014em;
+  background: linear-gradient(180deg, #ffffff0f, #ffffff08);
+  box-shadow: 0 2px 3px #0002;
+}
+#talentPanel .tp-grid button:after {
+  content: '';
+  height: 5px;
+  width: 5px;
+  margin-left: auto;
+  margin-right: 2px;
+  transform: rotate(-45deg);
+  border-right: 1.4px solid #aaa8a6;
+  border-bottom: 1.4px solid #aaa8a6;
+  flex-shrink: 0;
+}
+#talentPanel .tp-grid button:hover,
+#talentPanel .tp-actions > *:hover {
+  background: #ffffff10;
+  border-color: #ff8449ae;
+}
+#talentPanel .tp-actions > * {
+  justify-content: center;
+  gap: 6px;
+  padding-inline: 7px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+#talentPanel .tp-actions .icon {
+  width: 16px;
+  height: 16px;
+}
+#talentPanel .tp-actions > :first-child {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--deep);
+  font-weight: 650;
+}
+#talentPanel .tp-actions > :first-child:hover {
+  background: #ff9c65;
+}
+#talentPanel .tp-top,
+.tp-contact {
+  display: flex;
+  align-items: center;
+  color: #bdbab5;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+#talentPanel .tp-top {
+  justify-content: space-between;
+  margin: -8px 34px 12px 0;
+}
+#talentPanel .tp-top > *,
+#talentEmail {
+  min-height: 36px;
+  gap: 5px;
+}
+#talentPanel .tp-top .icon,
+#talentPanel .tp-contact .icon {
+  width: 15px;
+  height: 15px;
+}
+#talentPanel .tp-top > *:hover,
+#talentEmail:hover,
+#talentOpen:hover {
+  color: var(--accent);
+}
+#talentPanel .tp-contact {
+  gap: 9px;
+  flex-wrap: wrap;
+  row-gap: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  margin: 15px 0 -9px;
+}
+.tp-contact strong {
+  font-weight: 520;
+  color: var(--ink);
+}
+#talentPanel #talentDetailTitle:focus {
+  outline: 0;
+}
+#talentStatus {
+  font-size: 0.83rem;
+  color: var(--accent);
+  margin-top: 12px;
+}
+#talentStatus:empty {
+  display: none;
+}
+#talentManual {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 9px;
+  border: 1px solid var(--line);
+  font: 400 1rem/1.38 var(--font);
+  border-radius: 4px;
+  resize: vertical;
+}
+#talentOpen {
+  margin-top: 15px;
+  min-height: 42px;
+  font-size: 0.96rem;
+  letter-spacing: -0.012em;
+  color: var(--secondary);
+}
+#talentOpen .icon {
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #talentPanel:not([hidden]) {
+    animation: tp-enter 0.32s cubic-bezier(0.2, 0.75, 0.18, 1);
+  }
+  @keyframes tp-enter {
+    from {
+      opacity: 0;
+      transform: translate(12px, -6px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (max-width: 580px), (max-height: 560px) {
+  #talentPanel {
+    --tp-inset: max(10px, env(safe-area-inset-right, 0px));
+    --tp-top: calc(var(--header) + 9px);
+    padding: 16px;
+    border-radius: 10px;
+  }
+  #talentPanel h3 {
+    font-size: 1.03rem;
+    gap: 7px;
+  }
+  #talentPanel .tp-x {
+    top: 6px;
+    right: 5px;
+  }
+  #talentPanel p {
+    font-size: 0.875rem;
+    margin: 5px 0 12px;
+  }
+  #talentPanel .tp-grid,
+  .tp-actions {
+    gap: 7px;
+  }
+  #talentPanel .tp-grid button,
+  #talentPanel .tp-actions > * {
+    font-size: 0.86rem;
+    padding-inline: 9px;
+    min-height: 44px;
+    gap: 6px;
+  }
+  #talentPanel .tp-actions > * {
+    padding-inline: 6px;
+    font-size: 0.8rem;
+  }
+  #talentPanel .tp-top {
+    margin-bottom: 7px;
+  }
+}
+@media (max-width: 370px) {
+  #talentPanel .tp-grid button:after,
+  #talentPanel .tp-actions .icon {
+    display: none;
+  }
+  #talentPanel #talentHeading .icon {
+    display: none;
+  }
+  #talentPanel .tp-grid button {
+    font-size: 0.83rem;
+  }
+}
+@media (max-width: 309px) {
+  .tp-grid,
+  .tp-actions {
+    grid-template-columns: 1fr;
+  }
+}

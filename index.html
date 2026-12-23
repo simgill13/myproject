@@ -119,6 +119,7 @@
     />
     <link rel="stylesheet" href="assembly.css" />
     <link rel="stylesheet" href="forms.css" />
+    <link rel="stylesheet" href="talent-pool.css" />
     <noscript>
       <style>
         .night,
@@ -242,6 +243,29 @@
           <rect x="8" y="8" width="13" height="13" rx="2" />
           <path d="M15 4V3H4v12h1" />
         </symbol>
+        <symbol id="tp-star" viewBox="0 0 24 24">
+          <path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" stroke-width="2.2" />
+          <circle cx="12" cy="12" r="3" fill="currentColor" />
+        </symbol>
+        <symbol id="tp-leaf" viewBox="0 0 24 24">
+          <path d="M12 21v-7C12 7 15 4 22 3c0 7-3 10-10 10Zm0 4C6 17 2 14 2 8c6 0 10 3 10 9Z" stroke-width="2" />
+        </symbol>
+        <symbol id="tp-layers" viewBox="0 0 24 24">
+          <path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5" stroke-width="2" />
+        </symbol>
+        <symbol id="tp-grid" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </symbol>
+        <symbol id="tp-add" viewBox="0 0 24 24">
+          <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z" />
+          <path d="M12 7v6m-3-3h6" />
+        </symbol>
+        <symbol id="tp-back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6" /></symbol>
+        <symbol id="tp-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+        <symbol id="tp-file" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></symbol>
       </defs>
     </svg>
     <a class="skip" href="#about">Skip intro</a>
@@ -268,6 +292,61 @@
         </div>
       </div>
     </header>
+    <aside id="talentPanel" aria-labelledby="talentHeading" hidden>
+      <button type="button" class="tp-x" id="talentDismiss" aria-label="Dismiss talent pool popup">
+        <svg aria-hidden="true" class="icon"><use href="#cross" /></svg>
+      </button>
+      <div id="talentChooser">
+        <h3 id="talentHeading">
+          <svg class="icon" aria-hidden="true"><use href="#tp-add" /></svg>Save Sim to your talent pool
+        </h3>
+        <p>Choose your recruiting platform.</p>
+        <div class="tp-grid">
+          <button type="button" data-pick="greenhouse">
+            <svg aria-hidden="true" class="icon"><use href="#tp-leaf" /></svg>Greenhouse
+          </button>
+          <button type="button" data-pick="ashby">
+            <svg aria-hidden="true" class="icon"><use href="#tp-star" /></svg>Ashby
+          </button>
+          <button type="button" data-pick="lever">
+            <svg aria-hidden="true" class="icon"><use href="#tp-layers" /></svg>Lever
+          </button>
+          <button type="button" data-pick="other">
+            <svg aria-hidden="true" class="icon"><use href="#tp-grid" /></svg>Other
+          </button>
+        </div>
+      </div>
+      <div id="talentDetails" hidden>
+        <div class="tp-top">
+          <button type="button" id="talentBack">
+            <svg aria-hidden="true" class="icon"><use href="#tp-back" /></svg>All platforms
+          </button>
+          <a id="talentGuide" target="_blank" rel="noopener noreferrer"
+            >Guide<svg aria-hidden="true" class="icon"><use href="#tp-out" /></svg
+          ></a>
+        </div>
+        <h3 id="talentDetailTitle" tabindex="-1">
+          <svg class="icon" aria-hidden="true"><use id="talentGlyph" /></svg><span id="talentPlatform"></span>
+        </h3>
+        <p id="talentHint"></p>
+        <div class="tp-actions" id="talentActions"></div>
+        <div class="tp-contact">
+          <strong>Sim Gill</strong><span aria-hidden="true">·</span
+          ><button type="button" id="talentEmail" aria-label="Copy Sim’s email address">
+            simgill89@gmail.com<svg class="icon" aria-hidden="true"><use href="#copy-icon" /></svg>
+          </button>
+        </div>
+        <div id="talentStatus" role="status"></div>
+        <textarea
+          id="talentManual"
+          aria-label="Text to copy manually"
+          rows="3"
+          spellcheck="false"
+          readonly
+          hidden
+        ></textarea>
+      </div>
+    </aside>
     <main>
       <section id="home" aria-labelledby="name">
         <div class="night" aria-hidden="true"><canvas id="environment"></canvas></div>
@@ -459,6 +538,9 @@
                 <svg class="icon"><use href="#calendar" /></svg>Book a 15-min chat
               </button>
             </div>
+            <button type="button" id="talentOpen" aria-controls="talentPanel" aria-expanded="false" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#tp-add" /></svg>Save Sim to your talent pool
+            </button>
           </div>
           <div id="envelope"></div>
         </div>
@@ -660,6 +742,7 @@
     <script defer src="scripts/flight/play.js"></script>
     <script defer src="scripts/forms.js"></script>
     <script defer src="scripts/portfolio.js"></script>
+    <script defer src="scripts/talent-pool.js"></script>
     <script defer src="visit-report.js"></script>
   </body>
 </html>
