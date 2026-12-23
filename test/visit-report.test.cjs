@@ -19,51 +19,62 @@ function browser(options = {}) {
       fire(name, event) { (listeners[name] || []).forEach(fn => fn(event)); },
       classList: { add: name => classes.add(name), remove: name => classes.delete(name),
         contains: name => classes.has(name) },
+      dataset: {}, hasAttribute: () => false, getAttribute: () => null,
+      closest: () => null, matches: () => false,
       ...props
     };
   }
   const id = name => ids[name] ??= element({ id: name });
-  const slide = element();
-  const nav = element({ getBoundingClientRect: () => ({ width: 390, height: 62, bottom: 62 }) });
-  const work = id('worksectionprojectsdiv');
-  const cards = ['G2i', 'Stockpile', 'Virtual Vacay'].map((name, index) => ({
-    querySelector: () => ({ textContent: name }),
-    getBoundingClientRect() {
-      const top = index * 800 - work.scrollTop;
-      return { top, bottom: top + 800, height: 800 };
-    }
-  }));
-  Object.assign(work, {
-    clientHeight: 600, scrollHeight: 2400, scrollTop: 0,
-    querySelectorAll: () => cards, getBoundingClientRect: () => ({ top: 0, bottom: 600 })
+  const page = { clientHeight: 600, scrollHeight: 4000, scrollTop: 0 };
+  const nav = element({ getBoundingClientRect: () => ({ bottom: 62 }) });
+  const sections = ['home', 'about', 'skills', 'work', 'contact'];
+  function rect(start, height) {
+    const top = start - page.scrollTop;
+    return { top, bottom: top + height, height };
+  }
+  sections.forEach((name, i) => {
+    id(name).getBoundingClientRect = () => rect(i * 800, 800);
   });
-  id('contactForm').action = 'https://example.invalid/test';
+  const showcase = element({ getBoundingClientRect: () => rect(2500, 600) });
+  let model = 'drone';
+  const processor = element({ getAttribute: () => String(model === 'processor') });
+  id('projectInfo').dataset.project = 'Autonomous drone';
+  id('build').hidden = true;
+  for (const key of ['endDemo', 'flightBreak', 'flightResult']) id(key).hidden = true;
+  id('composeForm').action = 'https://example.invalid/test';
   const document = element({
-    hidden: !!options.hidden, referrer: options.referrer || '',
-    getElementById: id, querySelector: selector => selector === '.nav' ? nav : slide
+    hidden: !!options.hidden, referrer: options.referrer || '', scrollingElement: page,
+    getElementById: id,
+    querySelector: selector => ({
+      header: nav, '[data-model="processor"]': processor, '#work .showcase': showcase
+    })[selector]
   });
   const window = element({
-    innerHeight: 600, innerWidth: 390,
-    sgFetchGeo: () => ({ then(resolve) { if (options.geo) resolve(options.geo); } })
+    innerHeight: 600, innerWidth: 390, AbortSignal
   });
   const navigator = {
     userAgent: options.ua || 'Mobile Safari', plugins: [], mimeTypes: [],
     sendBeacon(url, body) {
-      assert.equal(url, id('contactForm').action);
+      assert.equal(url, id('composeForm').action);
       if (options.beacon === 'throw') throw Error('queue failed');
       if (options.beacon === false) return false;
       reports.push(Object.fromEntries(body));
       return true;
     }
   };
-  function panel(name, loading = false) {
-    for (const view of ['home', 'about', 'skills', 'work', 'contact']) {
-      id(view + 'section').classList[view === name ? 'remove' : 'add']('hidden');
-    }
-    slide.classList[loading ? 'add' : 'remove']('show');
-    changed?.();
+  const tracked = new Map();
+  function change(target, key) {
+    assert.ok(tracked.get(target)?.includes(key), key + ' should be observed');
+    changed([{ target }]);
   }
-  panel('home');
+  function scroll(top) {
+    page.scrollTop = top;
+    document.fire('scroll', { target: document });
+    frame?.();
+  }
+  function panel(name) {
+    scroll(sections.indexOf(name) * 800);
+  }
   vm.createContext(window);
   Object.assign(window, {
     window, navigator, document, URL, URLSearchParams,
@@ -72,28 +83,49 @@ function browser(options = {}) {
       getItem() { if (options.blocked) throw Error('storage denied'); return options.returning; },
       setItem() {}
     },
-    MutationObserver: class { constructor(fn) { changed = fn; } observe() {} },
+    MutationObserver: class { constructor(fn) { changed = fn; } observe(el, cfg) { tracked.set(el, cfg.attributeFilter); } },
     Date: class extends Date { static now() { return now; } },
     setTimeout(fn) { timer = fn; return 1; }, clearTimeout() { timer = null; },
     requestAnimationFrame(fn) { frame = fn; return 1; }, cancelAnimationFrame() { frame = null; },
-    async fetch(url, request) { fallbacks.push({ url, ...request }); }
+    async fetch(url, request) {
+      if (url === 'https://ipapi.co/json/') {
+        if (!options.geo) return new Promise(() => {});
+        return { ok: true, json: async () => options.geo };
+      }
+      fallbacks.push({ url, ...request });
+    }
   });
   script.runInContext(window);
   return {
-    document, window, reports, fallbacks, id, cards, panel,
+    document, window, reports, fallbacks, id, panel, scroll,
+    model(key) { model = key; change(processor, 'aria-pressed'); },
+    dialog(key, open = true) { id(key).open = open; change(id(key), 'open'); },
+    hide(key, hidden) { id(key).hidden = hidden; change(id(key), 'hidden'); },
+    select(name) { id('projectInfo').dataset.project = name; change(id('projectInfo'), 'data-project'); },
+    details(name) { id('case').dataset.project = name; this.dialog('case'); },
+    click(props = {}) {
+      const el = element(props);
+      document.fire('click', { target: { closest: () => el } });
+    },
+    flight(phase, demo = false, fast = false) {
+      document.fire('sg:flight', { detail: { phase, demo, fast } });
+    },
     wait(seconds) { now += seconds * 1000; },
     toggle(hidden) { document.hidden = hidden; document.fire('visibilitychange'); },
-    scroll(top) { work.scrollTop = top; document.fire('scroll', { target: work }); frame?.(); },
     expire() { timer?.(); },
     leave() { window.fire('pagehide'); return reports.at(-1); }
   };
 }
 
-test('reports the ordered path with revisits, excluding hidden and loading time', () => {
+test('reports section revisits, hero models and build time while excluding hidden intervals', () => {
   const b = browser({ referrer: 'https://www.linkedin.com/feed/?private=true' });
   b.wait(8);
-  b.panel('work', true);
+  b.model('processor');
   b.wait(3);
+  b.model('drone');
+  b.wait(2);
+  b.hide('build', false);
+  b.wait(5);
   b.panel('work');
   b.wait(12);
   b.toggle(true);
@@ -106,43 +138,117 @@ test('reports the ordered path with revisits, excluding hidden and loading time'
   b.panel('work');
   b.wait(5);
   const r = b.leave();
-  assert.equal(r.path, 'Home (8s) → Work (16s) → About (7s) → Work (5s)');
-  assert.equal(r.active_time_by_view, 'Work 21s · Home 8s · About 7s');
-  assert.equal(r.message, 'LinkedIn → Home · Last viewed Work · 36s active of 2m 9s elapsed');
+  assert.equal(r.path, 'Home · Drone (8s) → Home · Processor (3s) → Home · Drone (2s) → Drone build (5s) → Work (16s) → About (7s) → Work (5s)');
+  assert.equal(r.active_time_by_view, 'Work 21s · Home · Drone 10s · About 7s · Drone build 5s · Home · Processor 3s');
+  assert.equal(r.message, 'LinkedIn → Home · Drone · Last viewed Work · 46s active of 2m 16s elapsed');
   assert.equal(r.referring_site, 'linkedin.com');
-  assert.equal(r.projects_in_view, 'G2i 21s');
+  assert.equal(r.projects_in_view, 'Autonomous drone 21s');
   assert.doesNotMatch(JSON.stringify(r), /private/);
   b.leave();
   assert.equal(b.reports.length, 1);
 });
 
-test('counts nested Work scroll, tall mobile cards and named project clicks', () => {
+test('credits only the selected project in a visible showcase or dialog, without counting both', () => {
   const b = browser();
   b.panel('work');
   b.wait(1);
-  b.scroll(900);
+  b.select('Stockpile');
   b.wait(6);
-  b.scroll(1600);
+  b.select('Virtual Vacay');
   b.wait(3);
-  const link = { hostname: 'github.com', closest: () => b.cards[2] };
-  b.document.fire('click', { target: { closest: selector => selector === 'a[href]' ? link : null } });
+  b.details('Virtual Vacay');
+  b.wait(7);
+  b.click({ protocol: 'https:', hostname: 'github.com' });
+  b.dialog('case', false);
+  b.wait(1);
+  b.panel('contact');
+  b.wait(3);
   const r = b.leave();
-  assert.equal(r.work_scroll, '89%');
-  assert.equal(r.projects_in_view, 'Stockpile 6s · Virtual Vacay 3s');
-  assert.equal(r.actions, '+10s Work · Clicked Virtual Vacay / github.com');
+  assert.equal(r.page_scroll, '94%');
+  assert.equal(r.projects_in_view, 'Virtual Vacay 11s · Stockpile 6s');
+  assert.match(r.path, /Work \(10s\) → Details · Virtual Vacay \(7s\) → Work \(1s\)/);
+  assert.match(r.actions, /\+17s Details · Virtual Vacay · Clicked github.com/);
+  assert.equal(r.action_count, '4');
 });
 
-test('uses safe campaign fields and coarse geography, including tabs opened in the background', () => {
+test('an experience dialog opened from About counts without a trip to Work', () => {
+  const b = browser();
+  b.panel('about');
+  b.wait(2);
+  b.details('Hilton');
+  b.wait(8);
+  b.dialog('case', false);
+  b.wait(4);
+  const r = b.leave();
+  assert.equal(r.projects_in_view, 'Hilton 8s');
+  assert.match(r.path, /About \(2s\) → Details · Hilton \(8s\) → About \(4s\)/);
+  assert.doesNotMatch(r.path, /Work/);
+});
+
+test('distinguishes a flight briefing, automatic demo, keyboard launches, pause and successful landing', () => {
+  const b = browser();
+  b.wait(3);
+  b.dialog('flight');
+  b.wait(2);
+  b.flight('start', true, true);
+  b.id('briefing').hidden = true;
+  b.hide('endDemo', false);
+  b.wait(8);
+  b.flight('finish', true, true);
+  b.id('briefing').hidden = false;
+  b.hide('endDemo', true);
+  b.wait(2);
+  b.document.fire('keydown');
+  b.flight('start');
+  b.hide('briefing', true);
+  b.wait(6);
+  b.hide('flightBreak', false);
+  b.wait(2);
+  b.toggle(true);
+  b.wait(18);
+  b.toggle(false);
+  b.hide('flightBreak', true);
+  b.wait(3);
+  b.flight('finish');
+  b.hide('flightResult', false);
+  b.wait(3);
+  b.flight('start', false, true);
+  b.hide('flightResult', true);
+  b.wait(4);
+  b.dialog('flight', false);
+  b.wait(2);
+  const r = b.leave();
+  assert.equal(r.flights, '2 started · 1 landed');
+  assert.equal(r.sound_demos, '1 started · 1 completed');
+  assert.match(r.actions, /Started sound demo.*Completed sound demo.*Started Cruise.*Landed Cruise.*Started Sprint/);
+  assert.match(r.active_time_by_view, /Flying 13s · Sound demo 8s/);
+  assert.match(r.path, /Flying \(6s\) → Flight paused \(2s\) → Flying \(3s\) → Flight results \(3s\)/);
+  assert.equal(r.action_count, '5');
+});
+
+test('opening the flight briefing alone does not count as flying', () => {
+  const b = browser();
+  b.dialog('flight');
+  b.wait(4);
+  b.dialog('flight', false);
+  const r = b.leave();
+  assert.match(r.path, /Flight briefing \(4s\)/);
+  assert.equal(r.flights, undefined);
+  assert.equal(r.sound_demos, undefined);
+});
+
+test('uses safe campaign fields and coarse geography, including tabs opened in the background', async () => {
   const b = browser({
     hidden: true, referrer: 'https://other.example/path?secret=yes', blocked: true,
     search: '?utm_source=Newsletter&utm_medium=email&utm_campaign=Winter+launch&utm_content=a%0Db&token=private',
-    geo: { geo_ip: 'secret', geo_city: 'San Jose', geo_region: 'California', geo_country: 'US' }
+    geo: { ip: 'secret', city: 'San Jose', region: 'California', country_name: 'US' }
   });
+  await new Promise(resolve => setImmediate(resolve));
   b.wait(60);
   b.toggle(false);
   b.wait(8);
   const r = b.leave();
-  assert.equal(r._subject, 'simgill.io · Newsletter · 8s active · Home 8s');
+  assert.equal(r._subject, 'simgill.io · Newsletter · 8s active · Home · Drone 8s');
   assert.equal(r.referring_site, 'other.example');
   assert.equal(r.campaign_tags, 'source = Newsletter · medium = email · campaign = Winter launch');
   assert.equal(r.approximate_location, 'San Jose, California, US');
@@ -154,7 +260,9 @@ test('does not invent a source or a conversion and does not wait for geolocation
   const b = browser({ referrer: 'malformed', search: '?utm_source=invalid%40test.com' });
   b.wait(3);
   b.panel('contact');
-  b.document.fire('submit', { target: b.id('contactForm') });
+  b.dialog('draft');
+  b.document.fire('submit', { target: b.id('composeForm') });
+  b.dialog('draft', false);
   b.panel('skills');
   b.wait(2);
   b.document.fire('sg:outcome', { detail: 'Contact failed' });
@@ -167,8 +275,7 @@ test('does not invent a source or a conversion and does not wait for geolocation
 test('keeps the resume lead and separates the modal, submit and download request', () => {
   const b = browser();
   b.wait(4);
-  b.id('resumeModal').classList.add('active');
-  b.panel('home');
+  b.dialog('resumeModal');
   b.wait(5);
   b.id('resumeName').value = 'Test Person';
   b.id('resumeCompany').value = 'Example';
@@ -179,7 +286,7 @@ test('keeps the resume lead and separates the modal, submit and download request
   assert.equal(r.resume_company, 'Example');
   assert.equal(r.resume_email, undefined);
   assert.doesNotMatch(r._subject, /Test Person/);
-  assert.equal(r.path, 'Home (4s) → Resume form (5s)');
+  assert.equal(r.path, 'Home · Drone (4s) → Resume form (5s)');
   assert.match(r.actions, /Resume submitted.*Resume download started/);
 });
 
@@ -233,18 +340,46 @@ test('caps a long path without losing the entry, most recent views or aggregate 
   }
   const r = b.leave();
   assert.equal(r.path.split(' → ').length, 25);
-  assert.match(r.path, /^Home \(2s\) → … → .*Skills \(1s\)$/);
-  assert.equal(r.active_time_by_view, 'About 30s · Skills 30s · Home 2s');
+  assert.match(r.path, /^Home · Drone \(2s\) → … → .*Skills \(1s\)$/);
+  assert.equal(r.active_time_by_view, 'About 30s · Skills 30s · Home · Drone 2s');
 });
 
-test('does not credit a card hidden by the mobile header or an unrelated referral domain', () => {
+test('does not count a project obscured by the sticky header or trust an unrelated referral domain', () => {
   const b = browser({ referrer: 'https://linkedin.com.example.org/?utm_source=test' });
-  b.panel('work');
-  b.scroll(490);
+  b.scroll(2780);
   b.wait(6);
   const r = b.leave();
   assert.match(r._subject, /linkedin\.com\.example\.org/);
-  assert.equal(r.projects_in_view, 'Stockpile 6s');
+  assert.equal(r.projects_in_view, 'No project in view for 2s');
+});
+
+test('only includes submitted resume fields and keeps chat distinct from contact', () => {
+  const b = browser();
+  b.id('composeForm').dataset.chat = 'true';
+  b.dialog('draft');
+  b.id('composeForm').value = 'private visitor text';
+  b.wait(4);
+  b.document.fire('submit', { target: b.id('composeForm') });
+  b.document.fire('sg:outcome', { detail: 'Chat request sent' });
+  b.dialog('draft', false);
+  b.wait(2);
+  const r = b.leave();
+  assert.match(r.path, /Chat form \(4s\)/);
+  assert.match(r.actions, /Chat submitted.*Chat request sent/);
+  assert.doesNotMatch(JSON.stringify(r), /private visitor text|Contact submitted/);
+});
+
+test('avoids counting routine in-page links and generated downloads as external actions', () => {
+  const b = browser();
+  b.click({ protocol: 'https:', hostname: 'simgill.io' });
+  b.click({ hasAttribute: attr => attr === 'download' });
+  b.click({ id: 'diagram', hasAttribute: attr => attr === 'download' });
+  b.click({ id: 'gust' });
+  b.click({ protocol: 'mailto:' });
+  const r = b.leave();
+  assert.equal(r.action_count, '3');
+  assert.match(r.actions, /Requested diagram.*Tried gust.*Clicked Email/);
+  assert.doesNotMatch(r.actions, /simgill\.io/);
 });
 
 test('handles delayed idle timers when a background tab becomes visible again', () => {
